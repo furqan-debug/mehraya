@@ -24,9 +24,10 @@ function createDbInstance(): DbSingleton {
 
   if (databaseUrl && databaseUrl.startsWith("postgres")) {
     const sqlClient = postgres(databaseUrl, {
-      max: 10,
+      max: 5,
       idle_timeout: 20,
       connect_timeout: 10,
+      prepare: false,
     });
     const db = drizzlePostgres(sqlClient, { schema });
     return { db, driver: "postgres", sqlClient };

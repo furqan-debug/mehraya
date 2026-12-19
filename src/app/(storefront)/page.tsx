@@ -42,8 +42,8 @@ export default async function HomePage() {
     await Promise.all([
       getBrandSettings(),
       listCategories(true),
-      listStorefrontProducts({ bestseller: true, pageSize: 5 }),
-      listStorefrontProducts({ newArrival: true, pageSize: 4 }),
+      listStorefrontProducts({ bestseller: true, pageSize: 10 }),
+      listStorefrontProducts({ newArrival: true, pageSize: 8 }),
       user
         ? db
             .select({ productId: wishlists.productId })

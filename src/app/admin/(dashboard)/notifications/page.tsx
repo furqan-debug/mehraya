@@ -27,7 +27,7 @@ export default async function AdminNotificationsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           WhatsApp & SMS Order Notifications
         </h1>
         <p className="text-xs text-muted-foreground">
@@ -51,7 +51,7 @@ export default async function AdminNotificationsPage() {
               },
             });
           }}
-          className="rounded-xl border border-border bg-background p-6 space-y-4"
+          className="rounded-[2px] border border-border bg-card p-6 space-y-4"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">WhatsApp Cloud API (Meta)</h2>
@@ -96,7 +96,7 @@ export default async function AdminNotificationsPage() {
               },
             });
           }}
-          className="rounded-xl border border-border bg-background p-6 space-y-4"
+          className="rounded-[2px] border border-border bg-card p-6 space-y-4"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">SMS Gateway (REST)</h2>
@@ -139,7 +139,7 @@ export default async function AdminNotificationsPage() {
         </form>
       </div>
 
-      <div className="rounded-xl border border-border bg-background p-5 space-y-4">
+      <div className="rounded-[2px] border border-border bg-card p-5 space-y-4">
         <h2 className="text-sm font-semibold">Notification Delivery Logs</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">

@@ -12,7 +12,7 @@ export default async function AccountProfilePage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold tracking-tight">
+      <h2 className="font-serif text-2xl text-[#13100c]">
         Profile & Security
       </h2>
 
@@ -21,7 +21,7 @@ export default async function AccountProfilePage() {
           "use server";
           await updateProfileAction(fd);
         }}
-        className="max-w-lg space-y-5 rounded-xl border border-border p-6"
+        className="max-w-lg space-y-5 border border-[#c5bcb0] bg-[#f2efe9] p-6"
       >
         <div className="space-y-1.5">
           <Label htmlFor="fullName">Full Name</Label>
@@ -48,8 +48,8 @@ export default async function AccountProfilePage() {
           />
         </div>
 
-        <div className="border-t border-border pt-4 space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="border-t border-[#c5bcb0] pt-4 space-y-4">
+          <p className="luxury-eyebrow text-[#6c6052]">
             Change Password (Optional)
           </p>
           <div className="space-y-1.5">

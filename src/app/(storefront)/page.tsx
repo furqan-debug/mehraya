@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Banknote, Landmark, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Banknote, Gift, Landmark, Truck } from "lucide-react";
 import { eq } from "drizzle-orm";
 import { db } from "@/server/db";
 import { wishlists } from "@/server/db/schema";
@@ -9,10 +9,32 @@ import {
   listCategories,
   listStorefrontProducts,
 } from "@/server/services/catalog.service";
+import { HeroShowcase } from "@/components/storefront/hero-showcase";
 import { ProductCard } from "@/components/storefront/product-card";
 import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
+
+const CATEGORY_VISUAL_FALLBACKS: Record<string, string> = {
+  candles: "/brand/cat-candles.webp",
+  "candles-fragrance": "/brand/cat-candles.webp",
+  vases: "/brand/cat-vases.webp",
+  "vases-vessels": "/brand/cat-vases.webp",
+  textiles: "/brand/cat-textiles.webp",
+  "throws-textiles": "/brand/cat-textiles.webp",
+  decor: "/brand/cat-decor.webp",
+  "sculptures-decor": "/brand/cat-decor.webp",
+  lighting: "/brand/cat-lighting.webp",
+  "ambient-lighting": "/brand/cat-lighting.webp",
+};
+
+const FALLBACK_CATEGORY_IMAGES = [
+  "/brand/cat-candles.webp",
+  "/brand/cat-vases.webp",
+  "/brand/cat-textiles.webp",
+  "/brand/cat-decor.webp",
+  "/brand/cat-lighting.webp",
+];
 
 export default async function HomePage() {
   const user = await getCurrentUser();
@@ -20,7 +42,7 @@ export default async function HomePage() {
     await Promise.all([
       getBrandSettings(),
       listCategories(true),
-      listStorefrontProducts({ bestseller: true, pageSize: 4 }),
+      listStorefrontProducts({ bestseller: true, pageSize: 5 }),
       listStorefrontProducts({ newArrival: true, pageSize: 4 }),
       user
         ? db
@@ -31,148 +53,188 @@ export default async function HomePage() {
     ]);
 
   const wishlistSet = new Set(wishlistRows.map((w) => w.productId));
-  const featuredCategories = categories.filter((c) => c.isFeatured).slice(0, 4);
+  const showcaseCategories = categories.slice(0, 5);
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-      {/* Editorial Hero */}
-      <section className="mt-8 overflow-hidden rounded-2xl border border-border bg-surface-subtle px-6 py-16 sm:px-12 lg:py-24">
-        <div className="max-w-2xl space-y-6">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {brand.name} · Pakistan Nationwide Store
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-[1.1]">
-            Thoughtfully crafted essentials, delivered across Pakistan.
-          </h1>
-          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {brand.description}
-          </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button asChild size="lg">
-              <Link href="/products">
-                Shop Collection <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/products?newArrival=1">New Arrivals</Link>
-            </Button>
-            <Button asChild variant="ghost" size="lg">
-              <Link href="/track">Track an Order</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+    <div>
+      {/* 1. Slide 12 Sunlit Editorial Hero (01 / 03) */}
+      <HeroShowcase />
 
-      {/* Promotional / Value Strip */}
-      <section className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          {
-            icon: Truck,
-            title: "Nationwide Delivery",
-            desc: "Same-city Lahore express & 2–4 day delivery to major cities",
-          },
-          {
-            icon: Banknote,
-            title: "Cash on Delivery",
-            desc: "Pay in PKR at your doorstep across Pakistan",
-          },
-          {
-            icon: Landmark,
-            title: "Bank Transfer / Raast",
-            desc: "Direct IBFT & Raast with fast receipt verification",
-          },
-          {
-            icon: ShieldCheck,
-            title: "Transparent Tracking",
-            desc: "Real-time status timeline & courier consignment tracking",
-          },
-        ].map((item) => (
-          <div
-            key={item.title}
-            className="flex items-start gap-3 rounded-lg border border-border bg-background p-4"
-          >
-            <item.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground" />
-            <div>
-              <h3 className="text-xs font-semibold text-foreground">
-                {item.title}
-              </h3>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {item.desc}
-              </p>
+      {/* 2. Slide 12 5-Column Deep Espresso (#13100c) Visual Category Band */}
+      {showcaseCategories.length > 0 && (
+        <section className="bg-[#13100c] py-8 sm:py-10">
+          <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+              {showcaseCategories.map((cat, idx) => {
+                const imgSrc =
+                  cat.imageUrl ||
+                  CATEGORY_VISUAL_FALLBACKS[cat.slug] ||
+                  FALLBACK_CATEGORY_IMAGES[idx % FALLBACK_CATEGORY_IMAGES.length];
+
+                return (
+                  <Link
+                    key={cat.id}
+                    href={`/categories/${cat.slug}`}
+                    className="group relative aspect-[5/4] overflow-hidden border border-[#3e3327] bg-[#241e18]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imgSrc}
+                      alt={cat.name}
+                      className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#13100c]/85 via-[#13100c]/20 to-transparent" />
+                    <div className="absolute inset-x-4 bottom-3.5 flex items-center justify-between text-[#e7e2db]">
+                      <span className="font-serif text-base tracking-wide sm:text-lg">
+                        {cat.name}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-[#aba093] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#e7e2db]" />
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
-          </div>
-        ))}
-      </section>
-
-      {/* Featured Categories */}
-      {featuredCategories.length > 0 && (
-        <section className="mt-16">
-          <div className="flex items-end justify-between">
-            <div>
-              <h2 className="text-xl font-semibold tracking-tight">
-                Shop by Category
-              </h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Curated departments built around everyday utility.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="text-xs font-medium text-foreground hover:underline"
-            >
-              View all →
-            </Link>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredCategories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/categories/${cat.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-border bg-surface-subtle p-6 transition-colors hover:border-foreground/30 hover:bg-background"
-              >
-                <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                    {cat.productCount} {cat.productCount === 1 ? "item" : "items"}
-                  </span>
-                  <h3 className="mt-2 text-lg font-semibold tracking-tight">
-                    {cat.name}
-                  </h3>
-                  {cat.description && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                      {cat.description}
-                    </p>
-                  )}
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1 text-xs font-medium text-foreground">
-                  Browse{" "}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
           </div>
         </section>
       )}
 
-      {/* Bestsellers */}
-      <section className="mt-20">
-        <div className="flex items-end justify-between">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Bestsellers</h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Our most-ordered pieces across Pakistan.
+      {/* 3. Slide 12 "NEW SEASON — ELEVATE YOUR SPACE" Split Editorial Block */}
+      <section className="border-b border-[#c5bcb0] bg-[#e7e2db] py-16 lg:py-24">
+        <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10">
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <p className="luxury-eyebrow text-[#6c6052]">New Season</p>
+              <div className="mt-3 h-[1px] w-10 bg-[#6c6052]" />
+            </div>
+
+            <h2 className="font-serif text-3xl font-normal uppercase leading-[1.14] tracking-[0.02em] text-[#13100c] sm:text-4xl">
+              Elevate
+              <br />
+              Your Space
+            </h2>
+
+            <p className="max-w-md text-sm font-light leading-relaxed text-[#3e3327]">
+              Discover our curated collection of timeless home décor pieces.
+              Through sophisticated textures, natural stone finishes, and warm
+              candlelight, Mehraya transforms ordinary rooms into serene living
+              experiences.
             </p>
+
+            <div className="pt-1">
+              <Button asChild size="lg">
+                <Link href="/products">
+                  Explore More <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="relative overflow-hidden border border-[#c5bcb0] bg-[#ddd6cc]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/hero-atelier.webp"
+                alt="Mehraya curated interior living space"
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Slide 12 Bestsellers Showcase (Warm Alabaster Band + Horizontal Rule) */}
+      <section className="border-b border-[#c5bcb0] bg-[#f0ece4] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+          <div className="flex items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#13100c] sm:text-sm">
+                Bestsellers
+              </h2>
+              <span className="hidden sm:block h-[1px] w-16 bg-[#aba093]" />
+            </div>
+            <Link
+              href="/products?bestseller=1"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#3e3327] transition-colors hover:text-[#13100c]"
+            >
+              View All <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-5">
+            {bestsellers.items.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                initialWishlisted={wishlistSet.has(product.id)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Slide 9 Brand Philosophy Triptych (Our Vision · Our Mission · Our Brand Promise) */}
+      <section className="border-b border-[#c5bcb0] bg-[#e7e2db] py-16 lg:py-24">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
+          <div className="mx-auto max-w-xl text-center space-y-2 mb-12">
+            <p className="luxury-eyebrow text-[#6c6052]">Maison Philosophy</p>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#13100c]">
+              {brand.philosophy}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {/* Vision — Muted Beige Panel */}
+            <div className="flex flex-col justify-center border border-[#aba093] bg-[#cbc1b4]/65 px-8 py-12 text-center">
+              <h3 className="font-serif text-xl font-medium text-[#13100c]">
+                Our Vision
+              </h3>
+              <p className="mt-4 text-xs leading-[1.85] text-[#3e3327]">
+                {brand.vision}
+              </p>
+            </div>
+
+            {/* Mission — Deep Espresso Centerpiece Panel */}
+            <div className="flex flex-col justify-center bg-[#13100c] px-8 py-12 text-center text-[#e7e2db] shadow-sm">
+              <h3 className="font-serif text-xl font-medium text-[#c9a97e]">
+                Our Mission
+              </h3>
+              <p className="mt-4 text-xs leading-[1.85] text-[#e7e2db]/85">
+                {brand.mission}
+              </p>
+            </div>
+
+            {/* Brand Promise — Muted Beige Panel */}
+            <div className="flex flex-col justify-center border border-[#aba093] bg-[#cbc1b4]/65 px-8 py-12 text-center">
+              <h3 className="font-serif text-xl font-medium text-[#13100c]">
+                Our Brand Promise
+              </h3>
+              <p className="mt-4 text-xs leading-[1.85] text-[#3e3327]">
+                {brand.promise}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. New Arrivals & Pakistan Concierge Assurances */}
+      <section className="mx-auto max-w-[1380px] px-4 pt-16 sm:px-6 lg:px-10 lg:pt-20">
+        <div className="flex items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#13100c] sm:text-sm">
+              New Arrivals
+            </h2>
+            <span className="hidden sm:block h-[1px] w-16 bg-[#aba093]" />
           </div>
           <Link
-            href="/products?bestseller=1"
-            className="text-xs font-medium text-foreground hover:underline"
+            href="/products?newArrival=1"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#3e3327] transition-colors hover:text-[#13100c]"
           >
-            Shop bestsellers →
+            Explore New <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-6">
-          {bestsellers.items.map((product) => (
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-4 lg:gap-x-6">
+          {newArrivals.items.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -180,55 +242,45 @@ export default async function HomePage() {
             />
           ))}
         </div>
-      </section>
 
-      {/* Promotional Coupon Banner */}
-      <section className="mt-20 rounded-xl border border-border bg-primary px-6 py-10 text-primary-foreground sm:px-10">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div className="space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary-foreground/70">
-              First Order Offer
-            </p>
-            <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              Use code <span className="font-mono underline">WELCOME10</span> for
-              10% off orders above Rs. 2,500
-            </h2>
-            <p className="text-xs text-primary-foreground/80">
-              Valid on both Cash on Delivery and Bank Transfer orders nationwide.
-            </p>
-          </div>
-          <Button asChild variant="secondary" size="lg">
-            <Link href="/products">Start Shopping</Link>
-          </Button>
-        </div>
-      </section>
-
-      {/* New Arrivals */}
-      <section className="mt-20">
-        <div className="flex items-end justify-between">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">
-              New Arrivals
-            </h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Fresh releases added to the catalog.
-            </p>
-          </div>
-          <Link
-            href="/products?newArrival=1"
-            className="text-xs font-medium text-foreground hover:underline"
-          >
-            View all new →
-          </Link>
-        </div>
-
-        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-6">
-          {newArrivals.items.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              initialWishlisted={wishlistSet.has(product.id)}
-            />
+        {/* Service & Delivery Strip */}
+        <div className="mt-20 grid grid-cols-1 gap-4 border-t border-[#c5bcb0] pt-12 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              icon: Gift,
+              title: "Signature Rigid Packaging",
+              desc: "Cushioned luxury gift boxes engineered for fragile ceramics & glass",
+            },
+            {
+              icon: Truck,
+              title: "Nationwide Delivery",
+              desc: "Complimentary across Pakistan on orders over PKR 7,000",
+            },
+            {
+              icon: Banknote,
+              title: "Cash on Delivery",
+              desc: "Pay seamlessly in PKR upon doorstep arrival nationwide",
+            },
+            {
+              icon: Landmark,
+              title: "Bank Transfer & Raast",
+              desc: "Instant IBFT & Raast details with dedicated receipt verification",
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex items-start gap-3.5 border border-[#c5bcb0] bg-[#f2efe9] p-5"
+            >
+              <item.icon className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#3e3327]" />
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#13100c]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#6c6052]">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </section>

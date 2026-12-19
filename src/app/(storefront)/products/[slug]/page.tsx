@@ -18,10 +18,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return { title: "Product Not Found" };
+  if (!product) return { title: "Piece Not Found" };
   return {
     title: product.seoTitle || product.title,
-    description: product.seoDescription || product.subtitle || product.description.slice(0, 155),
+    description:
+      product.seoDescription ||
+      product.subtitle ||
+      product.description.slice(0, 155),
   };
 }
 
@@ -52,6 +55,7 @@ export default async function ProductDetailPage({
     "@type": "Product",
     name: product.title,
     description: product.description,
+    brand: { "@type": "Brand", name: "MEHRAYA" },
     sku: product.variants[0]?.sku,
     offers: {
       "@type": "Offer",
@@ -64,33 +68,33 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav className="mb-6 flex items-center gap-2 text-xs text-muted-foreground">
-        <Link href="/" className="hover:underline">
+      <nav className="mb-8 flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#6c6052]">
+        <Link href="/" className="hover:text-[#13100c]">
           Home
         </Link>
         <span>/</span>
-        <Link href="/products" className="hover:underline">
-          Products
+        <Link href="/products" className="hover:text-[#13100c]">
+          Collections
         </Link>
         {product.categories[0] && (
           <>
             <span>/</span>
             <Link
               href={`/categories/${product.categories[0].slug}`}
-              className="hover:underline"
+              className="hover:text-[#13100c]"
             >
               {product.categories[0].name}
             </Link>
           </>
         )}
         <span>/</span>
-        <span className="text-foreground">{product.title}</span>
+        <span className="text-[#13100c]">{product.title}</span>
       </nav>
 
       <ProductDetailClient
@@ -106,11 +110,14 @@ export default async function ProductDetailPage({
       />
 
       {product.relatedProducts.length > 0 && (
-        <section className="mt-20 border-t border-border pt-12">
-          <h2 className="text-lg font-semibold tracking-tight">
-            Related Products
-          </h2>
-          <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-6">
+        <section className="mt-24 border-t border-[#c5bcb0] pt-14">
+          <div className="flex items-center gap-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#13100c] sm:text-sm">
+              Curated to Pair With
+            </h2>
+            <span className="hidden sm:block h-[1px] w-16 bg-[#aba093]" />
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
             {product.relatedProducts.map((rel) => (
               <ProductCard key={rel.id} product={rel} />
             ))}

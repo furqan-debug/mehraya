@@ -62,14 +62,14 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
   const total = Math.max(0, cart.subtotalPaisas - cart.discountPaisas);
 
   return (
-    <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+    <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
       <div className="lg:col-span-8">
-        <div className="divide-y divide-border rounded-xl border border-border">
+        <div className="divide-y divide-[#c5bcb0] border border-[#c5bcb0] bg-[#f2efe9]">
           {cart.items.map((item) => (
-            <div key={item.id} className="flex gap-4 p-5">
+            <div key={item.id} className="flex gap-5 p-6">
               <Link
                 href={`/products/${item.productSlug}`}
-                className="h-24 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-surface-subtle"
+                className="h-28 w-24 shrink-0 overflow-hidden border border-[#c5bcb0] bg-[#eae4dc]"
               >
                 {item.imageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -85,12 +85,12 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
                   <div>
                     <Link
                       href={`/products/${item.productSlug}`}
-                      className="text-sm font-medium hover:underline"
+                      className="font-serif text-lg text-[#13100c] hover:underline"
                     >
                       {item.productTitle}
                     </Link>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {item.variantTitle} · SKU: {item.sku}
+                    <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-[#6c6052]">
+                      {item.variantTitle} · REF: {item.sku}
                     </p>
                   </div>
                   <p className="text-sm font-semibold tabular-nums">
@@ -99,12 +99,12 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
                 </div>
 
                 <div className="mt-4 flex items-center justify-between">
-                  <div className="inline-flex items-center rounded-md border border-border">
+                  <div className="inline-flex items-center border border-[#aba093] bg-[#e7e2db]">
                     <button
                       type="button"
                       disabled={isPending}
                       onClick={() => handleQty(item.variantId, item.quantity - 1)}
-                      className="px-2.5 py-1.5 hover:bg-muted cursor-pointer"
+                      className="px-2.5 py-1.5 hover:bg-[#ddd6cc] cursor-pointer"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -115,7 +115,7 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
                       type="button"
                       disabled={isPending || item.quantity >= item.availableStock}
                       onClick={() => handleQty(item.variantId, item.quantity + 1)}
-                      className="px-2.5 py-1.5 hover:bg-muted disabled:opacity-40 cursor-pointer"
+                      className="px-2.5 py-1.5 hover:bg-[#ddd6cc] disabled:opacity-40 cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -125,7 +125,7 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
                     type="button"
                     disabled={isPending}
                     onClick={() => handleQty(item.variantId, 0)}
-                    className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-[#6c6052] hover:text-destructive cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Remove
                   </button>
@@ -137,25 +137,25 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
       </div>
 
       <div className="lg:col-span-4">
-        <div className="rounded-xl border border-border bg-surface-subtle p-6 space-y-5">
-          <h2 className="text-sm font-semibold">Order Summary</h2>
+        <div className="border border-[#c5bcb0] bg-[#f2efe9] p-6 space-y-5">
+          <h2 className="font-serif text-lg text-[#13100c]">Order Summary</h2>
 
           {error && (
-            <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <p className="border border-destructive/30 bg-[#f3e4e2] px-3 py-2 text-xs text-destructive">
               {error}
             </p>
           )}
 
           {cart.discountCode ? (
-            <div className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2 text-xs">
+            <div className="flex items-center justify-between border border-[#aba093] bg-[#e7e2db] px-3 py-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <Tag className="h-3.5 w-3.5 text-emerald-700" />
+                <Tag className="h-3.5 w-3.5 text-[#2f523a]" />
                 {cart.discountCode}
               </span>
               <button
                 type="button"
                 onClick={handleRemoveCoupon}
-                className="text-muted-foreground hover:text-foreground cursor-pointer"
+                className="text-[11px] uppercase tracking-wider text-[#6c6052] hover:text-[#13100c] cursor-pointer"
               >
                 Remove
               </button>
@@ -165,40 +165,44 @@ export function CartPageClient({ initialCart }: { initialCart: HydratedCart }) {
               <Input
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="Discount code"
-                className="h-9 bg-background text-xs uppercase"
+                placeholder="Privilege code"
+                className="h-9 text-xs uppercase"
               />
-              <Button type="submit" variant="outline" size="sm" disabled={isPending}>
+              <Button type="submit" variant="outline" size="sm" disabled={isPending} className="h-9">
                 Apply
               </Button>
             </form>
           )}
 
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between text-muted-foreground">
-              <span>Subtotal ({cart.itemCount} items)</span>
-              <span className="tabular-nums">{formatPKR(cart.subtotalPaisas)}</span>
+          <div className="space-y-2 text-xs">
+            <div className="flex justify-between text-[#6c6052]">
+              <span className="uppercase tracking-[0.12em]">
+                Subtotal ({cart.itemCount} items)
+              </span>
+              <span className="tabular-nums text-[#13100c]">
+                {formatPKR(cart.subtotalPaisas)}
+              </span>
             </div>
             {cart.discountPaisas > 0 && (
-              <div className="flex justify-between text-emerald-700">
-                <span>Discount</span>
+              <div className="flex justify-between text-[#2f523a]">
+                <span className="uppercase tracking-[0.12em]">Privilege</span>
                 <span className="tabular-nums">
                   -{formatPKR(cart.discountPaisas)}
                 </span>
               </div>
             )}
-            <div className="flex justify-between text-muted-foreground">
-              <span>Shipping</span>
+            <div className="flex justify-between text-[#6c6052]">
+              <span className="uppercase tracking-[0.12em]">Delivery</span>
               <span>Calculated at checkout</span>
             </div>
-            <div className="flex justify-between border-t border-border pt-3 text-base font-semibold">
-              <span>Total</span>
+            <div className="flex justify-between border-t border-[#c5bcb0] pt-3 text-sm font-semibold">
+              <span className="uppercase tracking-[0.12em]">Total</span>
               <span className="tabular-nums">{formatPKR(total)}</span>
             </div>
           </div>
 
           <Button asChild size="lg" className="w-full">
-            <Link href="/checkout">Proceed to Checkout</Link>
+            <Link href="/checkout">Proceed to Checkout →</Link>
           </Button>
         </div>
       </div>

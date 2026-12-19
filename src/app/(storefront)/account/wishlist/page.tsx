@@ -66,12 +66,14 @@ export default async function AccountWishlistPage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold tracking-tight">Saved Wishlist</h2>
+      <h2 className="font-serif text-2xl text-[#13100c]">Curated Wishlist</h2>
       {cards.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border py-14 text-center">
-          <p className="text-sm font-medium">Your wishlist is empty</p>
+        <div className="border border-[#c5bcb0] bg-[#f2efe9] py-14 text-center">
+          <p className="font-serif text-lg text-[#13100c]">
+            Your wishlist is currently empty
+          </p>
           <Button asChild variant="outline" size="sm" className="mt-4">
-            <Link href="/products">Explore Products</Link>
+            <Link href="/products">Explore Collections</Link>
           </Button>
         </div>
       ) : (

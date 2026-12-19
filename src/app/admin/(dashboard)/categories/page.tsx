@@ -20,14 +20,14 @@ export default async function AdminCategoriesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Categories</h1>
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">Categories</h1>
         <p className="text-xs text-muted-foreground">
           Organize storefront navigation and catalog filtering.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7 overflow-hidden rounded-xl border border-border bg-background">
+        <div className="lg:col-span-7 overflow-hidden rounded-[2px] border border-border bg-card">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-border bg-surface-subtle text-muted-foreground">
@@ -79,7 +79,7 @@ export default async function AdminCategoriesPage() {
             "use server";
             await adminSaveCategoryAction(fd);
           }}
-          className="lg:col-span-5 space-y-4 rounded-xl border border-border bg-background p-6 h-fit"
+          className="lg:col-span-5 space-y-4 rounded-[2px] border border-border bg-card p-6 h-fit"
         >
           <h2 className="text-sm font-semibold">Add Category</h2>
           <div className="space-y-1.5">

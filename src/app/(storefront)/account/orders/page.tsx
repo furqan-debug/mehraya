@@ -19,27 +19,27 @@ export default async function AccountOrdersPage() {
     .orderBy(desc(orders.createdAt));
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-lg font-semibold tracking-tight">Order History</h2>
+    <div className="space-y-5">
+      <h2 className="font-serif text-2xl text-[#13100c]">Order History</h2>
       {rows.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border py-14 text-center">
-          <p className="text-sm font-medium">No orders yet</p>
+        <div className="border border-[#c5bcb0] bg-[#f2efe9] py-14 text-center">
+          <p className="font-serif text-lg text-[#13100c]">No orders yet</p>
           <Button asChild variant="outline" size="sm" className="mt-4">
-            <Link href="/products">Start Shopping</Link>
+            <Link href="/products">Explore Collections</Link>
           </Button>
         </div>
       ) : (
-        <div className="divide-y divide-border rounded-xl border border-border">
+        <div className="divide-y divide-[#c5bcb0] border border-[#c5bcb0] bg-[#f2efe9]">
           {rows.map((o) => (
             <div
               key={o.id}
               className="flex flex-wrap items-center justify-between gap-4 p-5 text-xs"
             >
               <div className="space-y-1">
-                <p className="font-mono text-sm font-semibold">
+                <p className="font-mono text-sm font-semibold text-[#13100c]">
                   {o.orderNumber}
                 </p>
-                <p className="text-muted-foreground">
+                <p className="text-[#6c6052]">
                   {formatDateTime(o.createdAt)} ·{" "}
                   {o.paymentMethod.replace("_", " ").toUpperCase()} ·{" "}
                   {o.shippingAddress.city}

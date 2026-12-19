@@ -31,7 +31,7 @@ export default async function AdminPaymentsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           Payments, COD & Bank Transfer
         </h1>
         <p className="text-xs text-muted-foreground">
@@ -41,7 +41,7 @@ export default async function AdminPaymentsPage() {
       </div>
 
       {/* COD Policy */}
-      <section className="rounded-xl border border-border bg-background p-6 max-w-2xl space-y-4">
+      <section className="rounded-[2px] border border-border bg-card p-6 max-w-2xl space-y-4">
         <h2 className="text-sm font-semibold">Cash on Delivery (COD) Rules</h2>
         <form action={adminSaveCodPolicyAction} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -104,7 +104,7 @@ export default async function AdminPaymentsPage() {
           {banks.map((b) => (
             <div
               key={b.id}
-              className="flex items-start justify-between rounded-xl border border-border bg-background p-4 text-xs"
+              className="flex items-start justify-between rounded-[2px] border border-border bg-card p-4 text-xs"
             >
               <div className="space-y-1">
                 <p className="font-semibold text-foreground">{b.bankName}</p>
@@ -139,7 +139,7 @@ export default async function AdminPaymentsPage() {
 
         <form
           action={adminAddBankAccountAction}
-          className="lg:col-span-5 space-y-3 rounded-xl border border-border bg-background p-5 h-fit"
+          className="lg:col-span-5 space-y-3 rounded-[2px] border border-border bg-card p-5 h-fit"
         >
           <h2 className="text-sm font-semibold">Add Bank / Raast Account</h2>
           <div className="space-y-1">
@@ -214,7 +214,7 @@ export default async function AdminPaymentsPage() {
                   newSecrets,
                 });
               }}
-              className="rounded-xl border border-border bg-background p-6 space-y-4"
+              className="rounded-[2px] border border-border bg-card p-6 space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-semibold">{gw.displayName}</h3>

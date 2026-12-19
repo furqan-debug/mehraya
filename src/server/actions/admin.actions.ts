@@ -497,7 +497,7 @@ export async function adminSaveIntegrationConfigAction(input: {
 export async function adminSaveStoreSettingsAction(formData: FormData) {
   const admin = await assertAdminPermission("settings:manage");
   await setSetting("brand_profile", {
-    name: String(formData.get("name") || "STOREFRONT").trim(),
+    name: String(formData.get("name") || "MEHRAYA").trim(),
     legalName: String(formData.get("legalName") || "").trim(),
     tagline: String(formData.get("tagline") || "").trim(),
     supportEmail: String(formData.get("supportEmail") || "").trim(),

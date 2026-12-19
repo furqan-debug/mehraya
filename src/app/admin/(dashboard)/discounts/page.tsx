@@ -26,7 +26,7 @@ export default async function AdminDiscountsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           Discounts & Coupons
         </h1>
         <p className="text-xs text-muted-foreground">
@@ -36,7 +36,7 @@ export default async function AdminDiscountsPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-7 overflow-hidden rounded-xl border border-border bg-background">
+        <div className="lg:col-span-7 overflow-hidden rounded-[2px] border border-border bg-card">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="border-b border-border bg-surface-subtle text-muted-foreground">
@@ -100,7 +100,7 @@ export default async function AdminDiscountsPage() {
             "use server";
             await adminCreateDiscountAction(fd);
           }}
-          className="lg:col-span-5 space-y-4 rounded-xl border border-border bg-background p-6 h-fit"
+          className="lg:col-span-5 space-y-4 rounded-[2px] border border-border bg-card p-6 h-fit"
         >
           <h2 className="text-sm font-semibold">Create Discount Code</h2>
           <div className="space-y-1.5">

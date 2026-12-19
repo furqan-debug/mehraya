@@ -209,7 +209,7 @@ export function ProductEditor({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Core Info */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="rounded-xl border border-border bg-background p-6 space-y-4">
+          <div className="rounded-[2px] border border-border bg-card p-6 space-y-4">
             <h2 className="text-sm font-semibold">Product Details</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5 sm:col-span-2">
@@ -254,7 +254,7 @@ export function ProductEditor({
           </div>
 
           {/* Media */}
-          <div className="rounded-xl border border-border bg-background p-6 space-y-4">
+          <div className="rounded-[2px] border border-border bg-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Product Images</h2>
               <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium hover:bg-muted">
@@ -305,7 +305,7 @@ export function ProductEditor({
           </div>
 
           {/* Variants Matrix */}
-          <div className="rounded-xl border border-border bg-background p-6 space-y-4">
+          <div className="rounded-[2px] border border-border bg-card p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">
                 Variants, Pricing (PKR), SKUs & Inventory
@@ -453,7 +453,7 @@ export function ProductEditor({
 
         {/* Organization Sidebar */}
         <div className="lg:col-span-4 space-y-6">
-          <div className="rounded-xl border border-border bg-background p-6 space-y-4">
+          <div className="rounded-[2px] border border-border bg-card p-6 space-y-4">
             <h2 className="text-sm font-semibold">Publishing & Merchandising</h2>
             <div className="space-y-1.5">
               <Label htmlFor="status">Status</Label>
@@ -504,7 +504,7 @@ export function ProductEditor({
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-background p-6 space-y-3">
+          <div className="rounded-[2px] border border-border bg-card p-6 space-y-3">
             <h2 className="text-sm font-semibold">Categories</h2>
             <div className="space-y-2 text-xs">
               {categories.map((cat) => (

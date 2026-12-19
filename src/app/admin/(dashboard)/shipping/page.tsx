@@ -31,7 +31,7 @@ export default async function AdminShippingPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           Shipping Zones & Pakistani Couriers
         </h1>
         <p className="text-xs text-muted-foreground">
@@ -49,7 +49,7 @@ export default async function AdminShippingPage() {
             return (
               <div
                 key={z.id}
-                className="rounded-xl border border-border bg-background p-5 text-xs space-y-2"
+                className="rounded-[2px] border border-border bg-card p-5 text-xs space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -111,7 +111,7 @@ export default async function AdminShippingPage() {
             "use server";
             await adminCreateShippingZoneAction(fd);
           }}
-          className="lg:col-span-5 space-y-4 rounded-xl border border-border bg-background p-6 h-fit"
+          className="lg:col-span-5 space-y-4 rounded-[2px] border border-border bg-card p-6 h-fit"
         >
           <h2 className="text-sm font-semibold">Add Shipping Zone & Rate</h2>
           <div className="space-y-1.5">
@@ -221,7 +221,7 @@ export default async function AdminShippingPage() {
                   newSecrets,
                 });
               }}
-              className="flex flex-col justify-between rounded-xl border border-border bg-background p-5 space-y-4"
+              className="flex flex-col justify-between rounded-[2px] border border-border bg-card p-5 space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">

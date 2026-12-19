@@ -32,19 +32,29 @@ export default async function CheckoutPage() {
     ]);
 
   return (
-    <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex items-baseline justify-between border-b border-border pb-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Checkout</h1>
-        <Link href="/cart" className="text-xs text-muted-foreground hover:underline">
-          Return to Cart
+    <div className="mx-auto max-w-[1220px] px-4 py-12 sm:px-6 lg:px-10">
+      <div className="flex items-baseline justify-between border-b border-[#c5bcb0] pb-5">
+        <div>
+          <p className="luxury-eyebrow text-[#6c6052]">Mehraya Concierge</p>
+          <h1 className="mt-1 font-serif text-3xl font-normal text-[#13100c]">
+            Checkout
+          </h1>
+        </div>
+        <Link
+          href="/cart"
+          className="text-[11px] uppercase tracking-[0.16em] text-[#6c6052] hover:text-[#13100c]"
+        >
+          ← Return to Bag
         </Link>
       </div>
 
       {cart.items.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-dashed border-border py-20 text-center">
-          <p className="text-sm font-medium">Your cart is empty.</p>
-          <Button asChild className="mt-4">
-            <Link href="/products">Shop Products</Link>
+        <div className="mt-10 border border-[#c5bcb0] bg-[#f2efe9] py-20 text-center">
+          <p className="font-serif text-xl text-[#13100c]">
+            Your shopping bag is empty.
+          </p>
+          <Button asChild className="mt-5">
+            <Link href="/products">Explore Collections</Link>
           </Button>
         </div>
       ) : (

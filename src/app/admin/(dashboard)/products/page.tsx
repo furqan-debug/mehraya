@@ -24,7 +24,7 @@ export default async function AdminProductsPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Products</h1>
+          <h1 className="font-serif text-3xl font-normal text-[#13100c]">Products</h1>
           <p className="text-xs text-muted-foreground">
             {products.length} products in catalog
           </p>
@@ -48,7 +48,7 @@ export default async function AdminProductsPage({
         </Button>
       </form>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-background">
+      <div className="overflow-hidden rounded-[2px] border border-border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>

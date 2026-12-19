@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Montserrat } from "next/font/google";
 import "./globals.css";
 import { getBrandSettings } from "@/server/integrations/config.service";
 
-const inter = Inter({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -19,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const brand = await getBrandSettings();
   return {
     title: {
-      default: `${brand.name} — ${brand.tagline}`,
+      default: `${brand.name} — ${brand.descriptor || "Luxury Home Décor"}`,
       template: `%s | ${brand.name}`,
     },
     description: brand.description,
@@ -39,8 +42,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-zinc-900 selection:text-white">
+    <html lang="en" className={`${playfair.variable} ${montserrat.variable}`}>
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-[#13100c] selection:text-[#e7e2db]">
         {children}
       </body>
     </html>

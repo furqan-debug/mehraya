@@ -2,8 +2,11 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import * as Accordion from "@radix-ui/react-accordion";
 import {
   Check,
+  ChevronDown,
+  Gift,
   Heart,
   Minus,
   Plus,
@@ -103,7 +106,7 @@ export function ProductDetailClient({
       } else {
         setMessage({
           type: "success",
-          text: `Added ${quantity} × ${selectedVariant.title} to your cart.`,
+          text: `Added ${quantity} × ${selectedVariant.title} to your shopping bag.`,
         });
       }
     });
@@ -123,10 +126,10 @@ export function ProductDetailClient({
   const activeImg = images[activeImgIdx] ?? images[0];
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-      {/* Gallery */}
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      {/* Sticky Gallery */}
       <div className="lg:col-span-7 space-y-3">
-        <div className="aspect-[4/5] w-full overflow-hidden rounded-xl border border-border bg-surface-subtle">
+        <div className="aspect-[4/5] w-full overflow-hidden border border-[#c5bcb0] bg-[#eae4dc]">
           {activeImg ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -135,7 +138,7 @@ export function ProductDetailClient({
               className="h-full w-full object-cover"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+            <div className="flex h-full items-center justify-center text-sm text-[#6c6052]">
               No product image
             </div>
           )}
@@ -148,10 +151,10 @@ export function ProductDetailClient({
                 type="button"
                 onClick={() => setActiveImgIdx(idx)}
                 className={cn(
-                  "aspect-square overflow-hidden rounded-md border bg-surface-subtle cursor-pointer",
+                  "aspect-square overflow-hidden border bg-[#eae4dc] cursor-pointer transition-opacity",
                   idx === activeImgIdx
-                    ? "border-primary ring-1 ring-primary"
-                    : "border-border opacity-75 hover:opacity-100"
+                    ? "border-[#13100c]"
+                    : "border-[#c5bcb0] opacity-70 hover:opacity-100"
                 )}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -166,42 +169,43 @@ export function ProductDetailClient({
         )}
       </div>
 
-      {/* Purchase Panel */}
-      <div className="lg:col-span-5 space-y-6">
-        <div className="space-y-2 border-b border-border pb-6">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      {/* Atelier Purchase Column */}
+      <div className="lg:col-span-5 space-y-7">
+        <div className="space-y-3 border-b border-[#c5bcb0] pb-7">
+          <p className="luxury-eyebrow text-[#6c6052]">Mehraya Collection</p>
+          <h1 className="font-serif text-3xl font-normal leading-tight text-[#13100c] sm:text-4xl">
             {title}
           </h1>
           {subtitle && (
-            <p className="text-sm text-muted-foreground">{subtitle}</p>
+            <p className="text-sm font-light leading-relaxed text-[#3e3327]">
+              {subtitle}
+            </p>
           )}
           <div className="flex items-baseline gap-3 pt-2">
-            <span className="text-2xl font-semibold tabular-nums">
+            <span className="text-xl font-medium tracking-wide text-[#13100c] tabular-nums">
               {formatPKR(selectedVariant?.pricePaisas ?? 0)}
             </span>
             {selectedVariant?.compareAtPricePaisas &&
               selectedVariant.compareAtPricePaisas >
                 selectedVariant.pricePaisas && (
-                <span className="text-sm text-muted-foreground line-through tabular-nums">
+                <span className="text-sm text-[#6c6052] line-through tabular-nums">
                   {formatPKR(selectedVariant.compareAtPricePaisas)}
                 </span>
               )}
           </div>
-          <div className="flex items-center gap-2 pt-1 text-xs">
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
             {outOfStock ? (
-              <Badge variant="destructive">Out of Stock</Badge>
+              <Badge variant="destructive">Currently Unavailable</Badge>
             ) : lowStock ? (
               <Badge variant="warning">
-                Low Stock — Only {selectedVariant.stockQuantity} left
+                Limited Edition — {selectedVariant.stockQuantity} remaining
               </Badge>
             ) : (
-              <Badge variant="success">
-                In Stock ({selectedVariant.stockQuantity} available)
-              </Badge>
+              <Badge variant="success">Available for Dispatch</Badge>
             )}
             {selectedVariant && (
-              <span className="font-mono text-muted-foreground">
-                SKU: {selectedVariant.sku}
+              <span className="font-mono text-[11px] text-[#6c6052]">
+                REF: {selectedVariant.sku}
               </span>
             )}
           </div>
@@ -209,12 +213,12 @@ export function ProductDetailClient({
 
         {/* Variant Option Selectors */}
         {options.length > 0 ? (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {options.map((opt) => (
-              <div key={opt.id} className="space-y-2">
-                <span className="text-xs font-medium text-foreground">
+              <div key={opt.id} className="space-y-2.5">
+                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#3e3327]">
                   {opt.name}:{" "}
-                  <span className="text-muted-foreground">
+                  <span className="text-[#13100c]">
                     {selectedVariant?.optionValues[opt.name] ?? ""}
                   </span>
                 </span>
@@ -228,10 +232,10 @@ export function ProductDetailClient({
                         type="button"
                         onClick={() => handleSelectOption(opt.name, val)}
                         className={cn(
-                          "rounded-md border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer",
+                          "border px-4 py-2 text-xs tracking-wide transition-colors cursor-pointer",
                           isSelected
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-foreground hover:bg-muted"
+                            ? "border-[#13100c] bg-[#13100c] text-[#e7e2db]"
+                            : "border-[#aba093] bg-[#f2efe9] text-[#13100c] hover:border-[#13100c]"
                         )}
                       >
                         {val}
@@ -243,8 +247,10 @@ export function ProductDetailClient({
             ))}
           </div>
         ) : variants.length > 1 ? (
-          <div className="space-y-2">
-            <span className="text-xs font-medium">Select Variant</span>
+          <div className="space-y-2.5">
+            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#3e3327]">
+              Select Edition
+            </span>
             <div className="flex flex-wrap gap-2">
               {variants.map((v) => (
                 <button
@@ -255,10 +261,10 @@ export function ProductDetailClient({
                     setQuantity(1);
                   }}
                   className={cn(
-                    "rounded-md border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer",
+                    "border px-4 py-2 text-xs tracking-wide transition-colors cursor-pointer",
                     v.id === selectedVariantId
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background hover:bg-muted"
+                      ? "border-[#13100c] bg-[#13100c] text-[#e7e2db]"
+                      : "border-[#aba093] bg-[#f2efe9] hover:border-[#13100c]"
                   )}
                 >
                   {v.title}
@@ -271,16 +277,16 @@ export function ProductDetailClient({
         {/* Quantity + CTA */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="inline-flex h-10 items-center rounded-md border border-border">
+            <div className="inline-flex h-12 items-center border border-[#aba093] bg-[#f2efe9]">
               <button
                 type="button"
                 disabled={quantity <= 1}
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-3 text-muted-foreground hover:text-foreground disabled:opacity-40 cursor-pointer"
+                className="px-3.5 text-[#6c6052] hover:text-[#13100c] disabled:opacity-40 cursor-pointer"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
-              <span className="w-10 text-center text-sm font-medium tabular-nums">
+              <span className="w-10 text-center text-xs font-medium tabular-nums">
                 {quantity}
               </span>
               <button
@@ -294,7 +300,7 @@ export function ProductDetailClient({
                     Math.min(selectedVariant?.stockQuantity ?? 1, q + 1)
                   )
                 }
-                className="px-3 text-muted-foreground hover:text-foreground disabled:opacity-40 cursor-pointer"
+                className="px-3.5 text-[#6c6052] hover:text-[#13100c] disabled:opacity-40 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -308,7 +314,7 @@ export function ProductDetailClient({
               className="flex-1"
             >
               <ShoppingBag className="h-4 w-4" />
-              {outOfStock ? "Out of Stock" : "Add to Cart"}
+              {outOfStock ? "Sold Out" : "Add to Bag"}
             </Button>
 
             <Button
@@ -317,10 +323,13 @@ export function ProductDetailClient({
               size="icon"
               onClick={handleWishlist}
               aria-label="Save to wishlist"
-              className="h-11 w-11"
+              className="h-12 w-12"
             >
               <Heart
-                className={cn("h-4 w-4", wishlisted && "fill-foreground")}
+                className={cn(
+                  "h-4 w-4 stroke-[1.5]",
+                  wishlisted && "fill-current"
+                )}
               />
             </Button>
           </div>
@@ -328,23 +337,23 @@ export function ProductDetailClient({
           {!outOfStock && (
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               size="lg"
               disabled={isPending}
               onClick={() => handleAdd(true)}
               className="w-full"
             >
-              Buy Now — Express Checkout
+              Acquire Now — Direct Checkout
             </Button>
           )}
 
           {message && (
             <div
               className={cn(
-                "flex items-center gap-2 rounded-md border px-3 py-2 text-xs",
+                "flex items-center gap-2 border px-3.5 py-2.5 text-xs",
                 message.type === "success"
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                  : "border-red-200 bg-red-50 text-red-700"
+                  ? "border-[#2f523a]/30 bg-[#e4ece5] text-[#24422e]"
+                  : "border-destructive/30 bg-[#f3e4e2] text-destructive"
               )}
             >
               {message.type === "success" && <Check className="h-3.5 w-3.5" />}
@@ -353,52 +362,86 @@ export function ProductDetailClient({
           )}
         </div>
 
-        {/* Pakistan Delivery & Assurance */}
-        <div className="rounded-lg border border-border bg-surface-subtle p-4 space-y-2.5 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2.5 text-foreground">
-            <Truck className="h-4 w-4 shrink-0" />
+        {/* Mehraya Packaging & Delivery Assurances */}
+        <div className="border border-[#c5bcb0] bg-[#f2efe9] p-5 space-y-3 text-xs text-[#3e3327]">
+          <div className="flex items-start gap-3">
+            <Gift className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#13100c]" />
+            <span>
+              Delivered in signature Mehraya embossed rigid packaging—ready for
+              gifting and protected for fragile transit.
+            </span>
+          </div>
+          <div className="flex items-start gap-3">
+            <Truck className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#13100c]" />
             <span>
               Nationwide delivery across Pakistan (1–2 days Lahore · 2–4 days
-              Major Cities). Free shipping above Rs. 5,000.
+              Major Cities). Complimentary over PKR 7,000.
             </span>
           </div>
-          <div className="flex items-center gap-2.5 text-foreground">
-            <ShieldCheck className="h-4 w-4 shrink-0" />
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 stroke-[1.5] text-[#13100c]" />
             <span>
-              Cash on Delivery (COD) & Bank Transfer / Raast supported.
+              Cash on Delivery (COD) & Bank Transfer / Raast accepted.
             </span>
           </div>
         </div>
 
-        {/* Description & Specifications */}
-        <div className="space-y-4 border-t border-border pt-6">
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-              Description
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
+        {/* Editorial Accordion Tabs */}
+        <Accordion.Root
+          type="multiple"
+          defaultValue={["story", "specs"]}
+          className="divide-y divide-[#c5bcb0] border-y border-[#c5bcb0]"
+        >
+          <Accordion.Item value="story">
+            <Accordion.Header>
+              <Accordion.Trigger className="flex w-full items-center justify-between py-4 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-[#13100c] cursor-pointer group">
+                <span>Design Notes & Story</span>
+                <ChevronDown className="h-4 w-4 text-[#6c6052] transition-transform duration-200 group-data-[state=open]:rotate-180" />
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Content className="pb-5 text-xs font-light leading-[1.85] text-[#3e3327] whitespace-pre-line">
               {description}
-            </p>
-          </div>
+            </Accordion.Content>
+          </Accordion.Item>
 
           {specifications && Object.keys(specifications).length > 0 && (
-            <div className="border-t border-border pt-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                Specifications
-              </h2>
-              <dl className="mt-3 divide-y divide-border text-xs">
-                {Object.entries(specifications).map(([key, val]) => (
-                  <div key={key} className="flex justify-between py-2 gap-4">
-                    <dt className="text-muted-foreground">{key}</dt>
-                    <dd className="font-medium text-right text-foreground">
-                      {val}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <Accordion.Item value="specs">
+              <Accordion.Header>
+                <Accordion.Trigger className="flex w-full items-center justify-between py-4 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-[#13100c] cursor-pointer group">
+                  <span>Materials, Dimensions & Care</span>
+                  <ChevronDown className="h-4 w-4 text-[#6c6052] transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Content className="pb-5">
+                <dl className="divide-y divide-[#c5bcb0]/60 text-xs">
+                  {Object.entries(specifications).map(([key, val]) => (
+                    <div key={key} className="flex justify-between py-2.5 gap-4">
+                      <dt className="text-[#6c6052]">{key}</dt>
+                      <dd className="font-medium text-right text-[#13100c]">
+                        {val}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Accordion.Content>
+            </Accordion.Item>
           )}
-        </div>
+
+          <Accordion.Item value="shipping">
+            <Accordion.Header>
+              <Accordion.Trigger className="flex w-full items-center justify-between py-4 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-[#13100c] cursor-pointer group">
+                <span>Shipping & Returns Policy</span>
+                <ChevronDown className="h-4 w-4 text-[#6c6052] transition-transform duration-200 group-data-[state=open]:rotate-180" />
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Content className="pb-5 text-xs font-light leading-[1.85] text-[#3e3327]">
+              Every piece is inspected prior to dispatch and double-cushioned
+              for nationwide courier transit across Pakistan. Enjoy 7-day easy
+              returns or exchanges on unused items in original Mehraya
+              packaging.
+            </Accordion.Content>
+          </Accordion.Item>
+        </Accordion.Root>
       </div>
     </div>
   );

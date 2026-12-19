@@ -19,6 +19,505 @@ import {
 import { hashPassword } from "@/server/auth/password";
 import { pkrToPaisas } from "@/lib/pakistan";
 
+export const MEHRAYA_DECOR_CATEGORIES = [
+  {
+    slug: "candles",
+    name: "Candles",
+    description:
+      "Hand-poured soy-beeswax aroma candles in smoked amber glass and sculptural pillar silhouettes.",
+    imageUrl: "/brand/cat-candles.webp",
+    isFeatured: true,
+    sortOrder: 1,
+  },
+  {
+    slug: "vases",
+    name: "Vases",
+    description:
+      "Artisanal travertine-textured ceramic vessels and organic stoneware silhouettes.",
+    imageUrl: "/brand/cat-vases.webp",
+    isFeatured: true,
+    sortOrder: 2,
+  },
+  {
+    slug: "textiles",
+    name: "Textiles",
+    description:
+      "Handwoven linen throws, chunky cable-knit blankets, and tactile bouclé accent cushions.",
+    imageUrl: "/brand/cat-textiles.webp",
+    isFeatured: true,
+    sortOrder: 3,
+  },
+  {
+    slug: "decor",
+    name: "Decor",
+    description:
+      "Classical and contemporary sculptural busts, carved marble bowls, and framed botanical studies.",
+    imageUrl: "/brand/cat-decor.webp",
+    isFeatured: true,
+    sortOrder: 4,
+  },
+  {
+    slug: "lighting",
+    name: "Lighting",
+    description:
+      "Sculpted alabaster and veined marble table lamps designed for warm, atmospheric illumination.",
+    imageUrl: "/brand/cat-lighting.webp",
+    isFeatured: true,
+    sortOrder: 5,
+  },
+] as const;
+
+export const MEHRAYA_DECOR_PRODUCTS = [
+  {
+    slug: "amber-glass-aroma-candle",
+    title: "Aroma Candle",
+    subtitle: "Hand-poured sandalwood, warm amber & white cedar in smoked apothecary glass",
+    description:
+      "Hand-poured in small batches using a clean-burning natural soy and beeswax blend with braided cotton wicks. Housed in a heavy smoked-amber glass vessel finished with Mehraya's textured linen label—casting a warm, intimate glow across living spaces.",
+    categorySlug: "candles",
+    imageUrl: "/brand/prod-amber-candle.webp",
+    isFeatured: true,
+    isBestseller: true,
+    isNewArrival: false,
+    tags: ["candle", "aroma", "fragrance", "bestseller"],
+    specifications: {
+      "Fragrance Notes": "Warm Sandalwood, Smoked Amber, White Cedar & Fig",
+      "Wax Blend": "100% Natural Soy & Beeswax, Lead-Free Cotton Wick",
+      "Burn Time": "Approx. 55 Hours (280g) / 85 Hours (450g)",
+      Vessel: "Reusable Smoked Amber Apothecary Glass",
+    },
+    options: [{ name: "Size", values: ["280g Single Wick", "450g Double Wick"] }],
+    variants: [
+      {
+        sku: "CND-AMB-280",
+        title: "280g Single Wick",
+        optionValues: { Size: "280g Single Wick" },
+        pricePkr: 1490,
+        comparePkr: 1850,
+        stock: 38,
+        weight: 520,
+      },
+      {
+        sku: "CND-AMB-450",
+        title: "450g Double Wick",
+        optionValues: { Size: "450g Double Wick" },
+        pricePkr: 2490,
+        comparePkr: 2950,
+        stock: 22,
+        weight: 820,
+      },
+    ],
+  },
+  {
+    slug: "travertine-ceramic-vase",
+    title: "Ceramic Vase",
+    subtitle: "Hand-textured raw stone glaze amphora vessel for dried botanicals",
+    description:
+      "Wheel-thrown stoneware vessel finished in Mehraya's signature porous travertine mineral glaze. Its organic rounded shoulder and narrow collar hold dried meadow stems, olive branches, or stand alone as a quiet architectural focal point.",
+    categorySlug: "vases",
+    imageUrl: "/brand/prod-travertine-vase.webp",
+    isFeatured: true,
+    isBestseller: true,
+    isNewArrival: false,
+    tags: ["vase", "ceramic", "travertine", "stoneware"],
+    specifications: {
+      Material: "High-Fired Stoneware with Tactile Travertine Glaze",
+      Dimensions: "Height 28 cm × Diameter 21 cm",
+      Interior: "Waterproof Sealed Glaze Interior",
+      Care: "Wipe gently with a soft dry or damp cloth",
+    },
+    options: [{ name: "Edition", values: ["Medium (28 cm)", "Grand (36 cm)"] }],
+    variants: [
+      {
+        sku: "VAS-TRV-STD",
+        title: "Medium (28 cm)",
+        optionValues: { Edition: "Medium (28 cm)" },
+        pricePkr: 2790,
+        comparePkr: 3400,
+        stock: 26,
+        weight: 1450,
+      },
+      {
+        sku: "VAS-TRV-GRD",
+        title: "Grand (36 cm)",
+        optionValues: { Edition: "Grand (36 cm)" },
+        pricePkr: 3990,
+        comparePkr: 4600,
+        stock: 14,
+        weight: 2100,
+      },
+    ],
+  },
+  {
+    slug: "handwoven-linen-throw",
+    title: "Linen Throw",
+    subtitle: "Heirloom-weight stonewashed flax & combed cotton throw with tassel trim",
+    description:
+      "Woven on traditional shuttle looms for an airy yet substantial drape. Pre-washed for effortless softness in Mehraya's signature Soft Stone hue, finished with hand-knotted corner tassels to layer across sofas, armchairs, or the foot of a bed.",
+    categorySlug: "textiles",
+    imageUrl: "/brand/prod-linen-throw.webp",
+    isFeatured: true,
+    isBestseller: true,
+    isNewArrival: false,
+    tags: ["throw", "linen", "textiles", "blanket"],
+    specifications: {
+      Composition: "65% European Flax Linen, 35% Combed Pakistani Cotton",
+      Dimensions: "145 cm × 215 cm",
+      Finish: "Stonewashed with Hand-Knotted Tassels",
+      Care: "Cold gentle wash, line dry in shade",
+    },
+    options: [{ name: "Shade", values: ["Soft Stone", "Warm Taupe"] }],
+    variants: [
+      {
+        sku: "TXT-LNN-STN",
+        title: "Soft Stone",
+        optionValues: { Shade: "Soft Stone" },
+        pricePkr: 4990,
+        comparePkr: 5800,
+        stock: 19,
+        weight: 920,
+      },
+      {
+        sku: "TXT-LNN-TPE",
+        title: "Warm Taupe",
+        optionValues: { Shade: "Warm Taupe" },
+        pricePkr: 4990,
+        comparePkr: 5800,
+        stock: 15,
+        weight: 920,
+      },
+    ],
+  },
+  {
+    slug: "boucle-decorative-cushion",
+    title: "Decorative Cushion",
+    subtitle: "Textured oatmeal slub-linen & bouclé accent cushion with concealed zip",
+    description:
+      "Tailored with knife-edge precision from richly textured natural slub weave that brings immediate tactile depth to neutral seating. Supplied complete with a plush hypoallergenic micro-down inner pad.",
+    categorySlug: "textiles",
+    imageUrl: "/brand/prod-boucle-cushion.webp",
+    isFeatured: true,
+    isBestseller: true,
+    isNewArrival: false,
+    tags: ["cushion", "pillow", "boucle", "textiles"],
+    specifications: {
+      Cover: "Heavyweight Textured Linen-Bouclé Blend (420 GSM)",
+      Insert: "Included — Plush Micro-Down Feather Alternative",
+      Dimensions: "50 cm × 50 cm",
+      Closure: "Concealed Brass-Pull Bottom Zipper",
+    },
+    options: [{ name: "Tone", values: ["Muted Beige", "Dark Mocha"] }],
+    variants: [
+      {
+        sku: "TXT-CSH-BGE",
+        title: "Muted Beige (50×50 cm)",
+        optionValues: { Tone: "Muted Beige" },
+        pricePkr: 1290,
+        comparePkr: 1650,
+        stock: 42,
+        weight: 680,
+      },
+      {
+        sku: "TXT-CSH-MCH",
+        title: "Dark Mocha (50×50 cm)",
+        optionValues: { Tone: "Dark Mocha" },
+        pricePkr: 1490,
+        comparePkr: 1850,
+        stock: 28,
+        weight: 680,
+      },
+    ],
+  },
+  {
+    slug: "minimalist-botanical-art-frame",
+    title: "Art Frame",
+    subtitle: "Archival warm-stone organic botanical study in solid oak gallery frame",
+    description:
+      "Giclée archival print on heavyweight 310 GSM cotton rag paper featuring serene tonal leaf silhouettes in Warm Taupe and Soft Stone. Mounted behind anti-reflective gallery glass in a hand-finished natural ash-oak frame.",
+    categorySlug: "decor",
+    imageUrl: "/brand/prod-botanical-frame.webp",
+    isFeatured: true,
+    isBestseller: true,
+    isNewArrival: true,
+    tags: ["art", "frame", "wall decor", "botanical"],
+    specifications: {
+      Paper: "310 GSM Museum-Grade Archival Cotton Rag",
+      Frame: "Solid Natural Oak with Mat Board & Hanging Hardware",
+      Dimensions: "40 cm × 50 cm (Portrait)",
+      Glazing: "Clear Shatter-Safe Acrylic Gallery Glazing",
+    },
+    options: [{ name: "Size", values: ["40 × 50 cm", "50 × 70 cm"] }],
+    variants: [
+      {
+        sku: "DCR-FRM-4050",
+        title: "40 × 50 cm",
+        optionValues: { Size: "40 × 50 cm" },
+        pricePkr: 2190,
+        comparePkr: null,
+        stock: 24,
+        weight: 1300,
+      },
+      {
+        sku: "DCR-FRM-5070",
+        title: "50 × 70 cm",
+        optionValues: { Size: "50 × 70 cm" },
+        pricePkr: 3490,
+        comparePkr: null,
+        stock: 12,
+        weight: 2100,
+      },
+    ],
+  },
+  {
+    slug: "alabaster-marble-dome-lamp",
+    title: "Alabaster Marble Dome Lamp",
+    subtitle: "Veined white marble column with brushed champagne-brass collar & dome shade",
+    description:
+      "Architectural table lamp carved from natural veined marble and crowned with an opal-matte dome diffuser that casts a warm, glare-free ambient pool across consoles, bedside tables, and reading studies.",
+    categorySlug: "lighting",
+    imageUrl: "/brand/prod-alabaster-lamp.webp",
+    isFeatured: true,
+    isBestseller: false,
+    isNewArrival: true,
+    tags: ["lamp", "lighting", "marble", "alabaster"],
+    specifications: {
+      Base: "Hand-Turned Natural Veined White Marble & Brushed Brass",
+      Dimensions: "Height 42 cm × Shade Diameter 30 cm",
+      "Light Source": "Warm 2700K LED E27 Bulb Included (220–240V PK Plug)",
+      Switch: "Inline Braided Silk-Cord Dimmer Switch",
+    },
+    options: [{ name: "Finish", values: ["Veined Alabaster & Brass"] }],
+    variants: [
+      {
+        sku: "LGT-DME-ALB",
+        title: "Veined Alabaster & Brass",
+        optionValues: { Finish: "Veined Alabaster & Brass" },
+        pricePkr: 12900,
+        comparePkr: 14800,
+        stock: 11,
+        weight: 3400,
+      },
+    ],
+  },
+  {
+    slug: "classical-roman-marble-bust",
+    title: "Classical Roman Marble Bust",
+    subtitle: "Museum-cast composite marble bust mounted on turned espresso plinth",
+    description:
+      "Inspired by classical atelier studies, this finely detailed sculptural bust brings timeless architectural gravitas to bookshelves, consoles, and mantelpieces. Hand-patinated in aged stone over a weighted dark espresso pedestal.",
+    categorySlug: "decor",
+    imageUrl: "/brand/prod-marble-bust.webp",
+    isFeatured: true,
+    isBestseller: false,
+    isNewArrival: true,
+    tags: ["sculpture", "bust", "marble", "classic"],
+    specifications: {
+      Material: "Crushed Marble-Stone Composite on Turned Ebonized Base",
+      Dimensions: "Height 38 cm × Width 24 cm",
+      Weight: "2.8 kg (Weighted Felt-Lined Base)",
+      Care: "Dust with a soft dry brush or microfiber cloth",
+    },
+    options: [{ name: "Finish", values: ["Aged Travertine Stone"] }],
+    variants: [
+      {
+        sku: "DCR-BST-RMN",
+        title: "Aged Travertine Stone (38 cm)",
+        optionValues: { Finish: "Aged Travertine Stone" },
+        pricePkr: 8490,
+        comparePkr: 9800,
+        stock: 9,
+        weight: 2800,
+      },
+    ],
+  },
+  {
+    slug: "gilded-muse-sculptural-bust",
+    title: "Serene Muse Sculpture",
+    subtitle: "Contemporary figurative sculpture in matte bisque & antique champagne leaf",
+    description:
+      "A poetic modern silhouette contrasting smooth matte bisque porcelain-resin against flowing textured waves finished in muted antique bronze-gold, set atop a polished obsidian plinth.",
+    categorySlug: "decor",
+    imageUrl: "/brand/prod-muse-sculpture.webp",
+    isFeatured: false,
+    isBestseller: false,
+    isNewArrival: true,
+    tags: ["sculpture", "modern", "art", "gold"],
+    specifications: {
+      Material: "Cast Bisque Stone-Resin with Antique Champagne Patina",
+      Dimensions: "Height 34 cm × Width 16 cm",
+      Base: "Solid Black Marble Plinth with Protective Velvet Pad",
+    },
+    options: [{ name: "Edition", values: ["Ivory & Antique Gold"] }],
+    variants: [
+      {
+        sku: "DCR-MSE-GLD",
+        title: "Ivory & Antique Gold",
+        optionValues: { Edition: "Ivory & Antique Gold" },
+        pricePkr: 7890,
+        comparePkr: null,
+        stock: 14,
+        weight: 1950,
+      },
+    ],
+  },
+  {
+    slug: "chunky-cable-knit-cotton-throw",
+    title: "Artisanal Cable-Knit Throw",
+    subtitle: "Plush diamond-cable knit blanket with generous hand-knotted fringe",
+    description:
+      "Richly dimensional diamond-cable knit throw crafted from breathable combed cotton yarns in warm oatmeal stone. Adds inviting architectural texture across lounge seating and bedrooms.",
+    categorySlug: "textiles",
+    imageUrl: "/brand/prod-cable-knit-throw.webp",
+    isFeatured: false,
+    isBestseller: false,
+    isNewArrival: true,
+    tags: ["throw", "knit", "blanket", "oatmeal"],
+    specifications: {
+      Material: "100% Heavyweight Combed Cotton Knit",
+      Dimensions: "150 cm × 200 cm",
+      Edge: "Long Hand-Knotted Fringe",
+      Care: "Gentle cold wash inside laundry bag, dry flat",
+    },
+    options: [{ name: "Shade", values: ["Oatmeal Stone"] }],
+    variants: [
+      {
+        sku: "TXT-KNT-OAT",
+        title: "Oatmeal Stone",
+        optionValues: { Shade: "Oatmeal Stone" },
+        pricePkr: 6490,
+        comparePkr: 7400,
+        stock: 17,
+        weight: 1400,
+      },
+    ],
+  },
+] as const;
+
+export async function seedMehrayaCatalogItems(adminId: number): Promise<void> {
+  const catMap = new Map<string, number>();
+
+  for (const c of MEHRAYA_DECOR_CATEGORIES) {
+    const existing = await db
+      .select({ id: categories.id })
+      .from(categories)
+      .where(eq(categories.slug, c.slug))
+      .limit(1);
+
+    if (existing[0]) {
+      await db
+        .update(categories)
+        .set({
+          name: c.name,
+          description: c.description,
+          imageUrl: c.imageUrl,
+          isFeatured: c.isFeatured,
+          sortOrder: c.sortOrder,
+          isActive: true,
+          updatedAt: new Date(),
+        })
+        .where(eq(categories.id, existing[0].id));
+      catMap.set(c.slug, existing[0].id);
+    } else {
+      const [created] = await db
+        .insert(categories)
+        .values({ ...c, isActive: true })
+        .returning({ id: categories.id });
+      catMap.set(c.slug, created.id);
+    }
+  }
+
+  for (const spec of MEHRAYA_DECOR_PRODUCTS) {
+    const existingProd = await db
+      .select({ id: products.id })
+      .from(products)
+      .where(eq(products.slug, spec.slug))
+      .limit(1);
+    if (existingProd.length > 0) continue;
+
+    const minPrice = Math.min(...spec.variants.map((v) => v.pricePkr));
+    const firstCompare = spec.variants.find((v) => v.comparePkr)?.comparePkr;
+    const cleanSpecs: Record<string, string> = {};
+    for (const [k, val] of Object.entries(spec.specifications)) {
+      if (typeof val === "string") {
+        cleanSpecs[k] = val;
+      }
+    }
+
+    const [createdProd] = await db
+      .insert(products)
+      .values({
+        publicId: ulid(),
+        slug: spec.slug,
+        title: spec.title,
+        subtitle: spec.subtitle,
+        description: spec.description,
+        specifications: cleanSpecs,
+        status: "active",
+        basePricePaisas: pkrToPaisas(minPrice),
+        compareAtPricePaisas: firstCompare ? pkrToPaisas(firstCompare) : null,
+        isFeatured: spec.isFeatured,
+        isBestseller: spec.isBestseller,
+        isNewArrival: spec.isNewArrival,
+        tags: [...spec.tags],
+        seoTitle: `${spec.title} | Mehraya Luxury Home Décor Pakistan`,
+        seoDescription: spec.subtitle,
+      })
+      .returning({ id: products.id });
+
+    const catId = catMap.get(spec.categorySlug);
+    if (catId) {
+      await db.insert(productCategories).values({
+        productId: createdProd.id,
+        categoryId: catId,
+      });
+    }
+
+    await db.insert(productImages).values({
+      productId: createdProd.id,
+      url: spec.imageUrl,
+      altText: `${spec.title} — Mehraya Luxury Home Décor`,
+      sortOrder: 0,
+      isPrimary: true,
+    });
+
+    for (let i = 0; i < spec.options.length; i++) {
+      await db.insert(productOptions).values({
+        productId: createdProd.id,
+        name: spec.options[i].name,
+        values: [...spec.options[i].values],
+        sortOrder: i,
+      });
+    }
+
+    for (const v of spec.variants) {
+      const [createdVar] = await db
+        .insert(productVariants)
+        .values({
+          productId: createdProd.id,
+          sku: v.sku,
+          title: v.title,
+          optionValues: { ...v.optionValues } as Record<string, string>,
+          pricePaisas: pkrToPaisas(v.pricePkr),
+          compareAtPricePaisas: v.comparePkr ? pkrToPaisas(v.comparePkr) : null,
+          weightGrams: v.weight,
+          stockQuantity: v.stock,
+          lowStockThreshold: 5,
+          isActive: true,
+        })
+        .returning({ id: productVariants.id });
+
+      await db.insert(inventoryMovements).values({
+        variantId: createdVar.id,
+        actorUserId: adminId,
+        changeQuantity: v.stock,
+        balanceAfter: v.stock,
+        reason: "initial_stock",
+        note: "Initial Mehraya Home Décor catalogue stock",
+      });
+    }
+  }
+}
+
 export async function runSeed(): Promise<void> {
   await runMigrations();
 
@@ -39,7 +538,7 @@ export async function runSeed(): Promise<void> {
         email: adminEmail,
         phoneE164: "+923001112233",
         passwordHash: await hashPassword("Admin@123456"),
-        fullName: "Store Administrator",
+        fullName: "Mehraya Administrator",
         role: "super_admin",
         isActive: true,
       })
@@ -66,8 +565,11 @@ export async function runSeed(): Promise<void> {
     });
   }
 
-  // 2. Seed Pakistani Shipping Zones & Rates
-  const existingZones = await db.select({ id: shippingZones.id }).from(shippingZones).limit(1);
+  // 2. Seed Pakistani Shipping Zones & Rates (PKR 7,000 Free Shipping Threshold per Slide 12)
+  const existingZones = await db
+    .select({ id: shippingZones.id })
+    .from(shippingZones)
+    .limit(1);
   if (existingZones.length === 0) {
     const zoneSpecs = [
       {
@@ -77,11 +579,11 @@ export async function runSeed(): Promise<void> {
         priority: 1,
         isDefault: false,
         rate: {
-          name: "Same-City Express Delivery",
-          baseRatePaisas: pkrToPaisas(150),
-          freeShippingThresholdPaisas: pkrToPaisas(5000),
-          baseWeightGrams: 1000,
-          perKgSurchargePaisas: pkrToPaisas(80),
+          name: "Same-City White-Glove Express",
+          baseRatePaisas: pkrToPaisas(200),
+          freeShippingThresholdPaisas: pkrToPaisas(7000),
+          baseWeightGrams: 1500,
+          perKgSurchargePaisas: pkrToPaisas(100),
           estimatedDaysMin: 1,
           estimatedDaysMax: 2,
         },
@@ -103,11 +605,11 @@ export async function runSeed(): Promise<void> {
         priority: 2,
         isDefault: false,
         rate: {
-          name: "Major Cities Courier",
-          baseRatePaisas: pkrToPaisas(250),
-          freeShippingThresholdPaisas: pkrToPaisas(5000),
-          baseWeightGrams: 1000,
-          perKgSurchargePaisas: pkrToPaisas(120),
+          name: "Major Cities Protected Courier",
+          baseRatePaisas: pkrToPaisas(300),
+          freeShippingThresholdPaisas: pkrToPaisas(7000),
+          baseWeightGrams: 1500,
+          perKgSurchargePaisas: pkrToPaisas(130),
           estimatedDaysMin: 2,
           estimatedDaysMax: 4,
         },
@@ -120,9 +622,9 @@ export async function runSeed(): Promise<void> {
         isDefault: false,
         rate: {
           name: "Regional Overland Courier",
-          baseRatePaisas: pkrToPaisas(400),
-          freeShippingThresholdPaisas: pkrToPaisas(8000),
-          baseWeightGrams: 1000,
+          baseRatePaisas: pkrToPaisas(450),
+          freeShippingThresholdPaisas: pkrToPaisas(10000),
+          baseWeightGrams: 1500,
           perKgSurchargePaisas: pkrToPaisas(180),
           estimatedDaysMin: 4,
           estimatedDaysMax: 7,
@@ -135,10 +637,10 @@ export async function runSeed(): Promise<void> {
         priority: 10,
         isDefault: true,
         rate: {
-          name: "Nationwide Standard Courier",
-          baseRatePaisas: pkrToPaisas(300),
-          freeShippingThresholdPaisas: pkrToPaisas(5000),
-          baseWeightGrams: 1000,
+          name: "Nationwide Protected Courier",
+          baseRatePaisas: pkrToPaisas(350),
+          freeShippingThresholdPaisas: pkrToPaisas(7000),
+          baseWeightGrams: 1500,
           perKgSurchargePaisas: pkrToPaisas(150),
           estimatedDaysMin: 3,
           estimatedDaysMax: 5,
@@ -167,24 +669,27 @@ export async function runSeed(): Promise<void> {
     }
   }
 
-  // 3. Seed Bank Accounts (Placeholder instructions replaceable in Admin -> Payments)
-  const existingBanks = await db.select({ id: bankAccounts.id }).from(bankAccounts).limit(1);
+  // 3. Seed Bank Accounts
+  const existingBanks = await db
+    .select({ id: bankAccounts.id })
+    .from(bankAccounts)
+    .limit(1);
   if (existingBanks.length === 0) {
     await db.insert(bankAccounts).values([
       {
         bankName: "Meezan Bank (Update in Admin)",
-        accountTitle: "STOREFRONT COMMERCE PVT LTD",
+        accountTitle: "MEHRAYA HOME DECOR PVT LTD",
         accountNumber: "0201-0109988776",
         iban: "PK36MEZN0002010109988776",
         raastId: "03000000000",
         instructions:
-          "Use your Order Number in the transfer remarks and upload the screenshot below.",
+          "Include your Mehraya Order Number in transfer remarks and upload the receipt below.",
         isActive: true,
         sortOrder: 1,
       },
       {
         bankName: "HBL — Habib Bank Limited (Update in Admin)",
-        accountTitle: "STOREFRONT COMMERCE PVT LTD",
+        accountTitle: "MEHRAYA HOME DECOR PVT LTD",
         accountNumber: "1455-7901234503",
         iban: "PK48HABB0014557901234503",
         raastId: null,
@@ -195,13 +700,16 @@ export async function runSeed(): Promise<void> {
     ]);
   }
 
-  // 4. Seed Sample Discounts
-  const existingDiscounts = await db.select({ id: discounts.id }).from(discounts).limit(1);
+  // 4. Seed Sample Privilege Discounts
+  const existingDiscounts = await db
+    .select({ id: discounts.id })
+    .from(discounts)
+    .limit(1);
   if (existingDiscounts.length === 0) {
     await db.insert(discounts).values([
       {
         code: "WELCOME10",
-        description: "10% off orders above Rs. 2,500 (max Rs. 1,500)",
+        description: "10% privilege on orders above PKR 2,500 (max PKR 1,500)",
         type: "percentage",
         value: 10,
         minOrderPaisas: pkrToPaisas(2500),
@@ -210,7 +718,7 @@ export async function runSeed(): Promise<void> {
       },
       {
         code: "FLAT500",
-        description: "Flat Rs. 500 off orders above Rs. 4,000",
+        description: "PKR 500 off orders above PKR 4,000",
         type: "fixed_amount",
         value: pkrToPaisas(500),
         minOrderPaisas: pkrToPaisas(4000),
@@ -218,7 +726,7 @@ export async function runSeed(): Promise<void> {
       },
       {
         code: "FREESHIP",
-        description: "Complimentary nationwide shipping above Rs. 3,000",
+        description: "Complimentary nationwide delivery above PKR 3,000",
         type: "free_shipping",
         value: 0,
         minOrderPaisas: pkrToPaisas(3000),
@@ -227,327 +735,13 @@ export async function runSeed(): Promise<void> {
     ]);
   }
 
-  // 5. Seed Categories & Neutral Commercial Catalog
-  const existingCats = await db.select({ id: categories.id }).from(categories).limit(1);
+  // 5. Seed Mehraya Luxury Home Décor Collections & Pieces
+  const existingCats = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .limit(1);
   if (existingCats.length === 0) {
-    const catDefs = [
-      {
-        slug: "apparel",
-        name: "Apparel",
-        description: "Tailored everyday garments crafted for all-season comfort.",
-        isFeatured: true,
-        sortOrder: 1,
-      },
-      {
-        slug: "accessories",
-        name: "Accessories",
-        description: "Minimalist leather goods, everyday carry, and functional accents.",
-        isFeatured: true,
-        sortOrder: 2,
-      },
-      {
-        slug: "home-living",
-        name: "Home & Living",
-        description: "Refined textiles, ceramics, and objects for modern interiors.",
-        isFeatured: true,
-        sortOrder: 3,
-      },
-      {
-        slug: "footwear",
-        name: "Footwear",
-        description: "Handcrafted silhouettes built for daily wear.",
-        isFeatured: true,
-        sortOrder: 4,
-      },
-    ];
-
-    const catMap = new Map<string, number>();
-    for (const c of catDefs) {
-      const [created] = await db
-        .insert(categories)
-        .values({ ...c, isActive: true })
-        .returning({ id: categories.id });
-      catMap.set(c.slug, created.id);
-    }
-
-    const catalogSpecs = [
-      {
-        slug: "heavyweight-cotton-overshirt",
-        title: "Heavyweight Cotton Overshirt",
-        subtitle: "320 GSM brushed organic twill — relaxed architectural cut",
-        description:
-          "Engineered from dense 320 GSM long-staple Pakistani cotton twill. Designed to layer cleanly over knitwear or tees, finished with tonal corozo buttons and reinforced French seams.",
-        categorySlug: "apparel",
-        isFeatured: true,
-        isBestseller: true,
-        isNewArrival: false,
-        tags: ["cotton", "overshirt", "essentials"],
-        specifications: {
-          Fabric: "100% Pakistani Long-Staple Cotton (320 GSM)",
-          Fit: "Relaxed Tailored",
-          Care: "Cold gentle machine wash",
-          Origin: "Crafted in Lahore, Pakistan",
-        },
-        options: [
-          { name: "Size", values: ["S", "M", "L", "XL"] },
-          { name: "Color", values: ["Charcoal", "Stone"] },
-        ],
-        variants: [
-          { sku: "APP-OVR-CHR-M", title: "M / Charcoal", optionValues: { Size: "M", Color: "Charcoal" }, pricePkr: 6450, comparePkr: 7500, stock: 24, weight: 550 },
-          { sku: "APP-OVR-CHR-L", title: "L / Charcoal", optionValues: { Size: "L", Color: "Charcoal" }, pricePkr: 6450, comparePkr: 7500, stock: 18, weight: 580 },
-          { sku: "APP-OVR-STN-M", title: "M / Stone", optionValues: { Size: "M", Color: "Stone" }, pricePkr: 6450, comparePkr: 7500, stock: 14, weight: 550 },
-          { sku: "APP-OVR-STN-XL", title: "XL / Stone", optionValues: { Size: "XL", Color: "Stone" }, pricePkr: 6450, comparePkr: 7500, stock: 4, weight: 620 },
-        ],
-      },
-      {
-        slug: "merino-blend-crewneck-knit",
-        title: "Fine Merino-Blend Crewneck",
-        subtitle: "Breathable 12-gauge knit for transitional weather",
-        description:
-          "A refined 12-gauge crewneck sweater knitted with a soft wool-cotton blend that regulates warmth without bulk. Ribbed collar, cuffs, and hem maintain structure season after season.",
-        categorySlug: "apparel",
-        isFeatured: true,
-        isBestseller: false,
-        isNewArrival: true,
-        tags: ["knitwear", "merino", "new"],
-        specifications: {
-          Composition: "60% Fine Cotton, 40% Merino Wool",
-          Gauge: "12-Gauge Fine Knit",
-          Care: "Hand wash cold, dry flat",
-        },
-        options: [{ name: "Size", values: ["S", "M", "L"] }],
-        variants: [
-          { sku: "APP-KNT-ASH-S", title: "S / Heather Ash", optionValues: { Size: "S" }, pricePkr: 5800, comparePkr: null, stock: 12, weight: 420 },
-          { sku: "APP-KNT-ASH-M", title: "M / Heather Ash", optionValues: { Size: "M" }, pricePkr: 5800, comparePkr: null, stock: 20, weight: 450 },
-          { sku: "APP-KNT-ASH-L", title: "L / Heather Ash", optionValues: { Size: "L" }, pricePkr: 5800, comparePkr: null, stock: 9, weight: 480 },
-        ],
-      },
-      {
-        slug: "full-grain-leather-cardholder",
-        title: "Full-Grain Leather Cardholder",
-        subtitle: "Vegetable-tanned Sialkot leather with hand-burnished edges",
-        description:
-          "Slim five-slot cardholder crafted from vegetable-tanned full-grain cowhide. Accommodates cards and folded PKR currency notes cleanly without pocket bulk.",
-        categorySlug: "accessories",
-        isFeatured: true,
-        isBestseller: true,
-        isNewArrival: false,
-        tags: ["leather", "wallet", "sialkot"],
-        specifications: {
-          Material: "100% Full-Grain Vegetable-Tanned Leather",
-          Capacity: "4 Card Slots + Center Note Pocket",
-          Dimensions: "10.2 cm x 7.4 cm",
-        },
-        options: [{ name: "Finish", values: ["Obsidian", "Espresso"] }],
-        variants: [
-          { sku: "ACC-CRD-OBS", title: "Obsidian Black", optionValues: { Finish: "Obsidian" }, pricePkr: 2950, comparePkr: 3500, stock: 40, weight: 120 },
-          { sku: "ACC-CRD-ESP", title: "Espresso Brown", optionValues: { Finish: "Espresso" }, pricePkr: 2950, comparePkr: 3500, stock: 31, weight: 120 },
-        ],
-      },
-      {
-        slug: "structured-canvas-weekender",
-        title: "Structured Canvas Weekender",
-        subtitle: "Water-resistant 18oz waxed canvas & full-grain straps",
-        description:
-          "Built for 2–3 day domestic travel across Pakistan. Features a padded 16-inch laptop sleeve, interior zip pockets, solid brass hardware, and detachable shoulder strap.",
-        categorySlug: "accessories",
-        isFeatured: true,
-        isBestseller: false,
-        isNewArrival: true,
-        tags: ["travel", "bag", "canvas"],
-        specifications: {
-          Body: "18oz Water-Resistant Waxed Canvas",
-          Trim: "Full-Grain Leather Straps & Base",
-          Volume: "38 Liters (Cabin Compliant)",
-        },
-        options: [{ name: "Color", values: ["Slate", "Olive"] }],
-        variants: [
-          { sku: "ACC-WKD-SLT", title: "Slate Grey", optionValues: { Color: "Slate" }, pricePkr: 11900, comparePkr: 13500, stock: 11, weight: 1350 },
-          { sku: "ACC-WKD-OLV", title: "Muted Olive", optionValues: { Color: "Olive" }, pricePkr: 11900, comparePkr: 13500, stock: 3, weight: 1350 },
-        ],
-      },
-      {
-        slug: "handwoven-cotton-throw-blanket",
-        title: "Handwoven Cotton Waffle Throw",
-        subtitle: "Lofty honeycomb weave in undyed natural tones",
-        description:
-          "Woven on traditional looms using breathable combed cotton yarns. Generously sized for sofas or beds with knotted fringe detailing.",
-        categorySlug: "home-living",
-        isFeatured: false,
-        isBestseller: true,
-        isNewArrival: false,
-        tags: ["home", "textile", "cotton"],
-        specifications: {
-          Material: "100% Combed Cotton",
-          Dimensions: "150 cm x 210 cm",
-          Weave: "Deep Waffle Honeycomb",
-        },
-        options: [{ name: "Shade", values: ["Oatmeal", "Warm Grey"] }],
-        variants: [
-          { sku: "HOM-THR-OAT", title: "Oatmeal", optionValues: { Shade: "Oatmeal" }, pricePkr: 4600, comparePkr: null, stock: 22, weight: 850 },
-          { sku: "HOM-THR-GRY", title: "Warm Grey", optionValues: { Shade: "Warm Grey" }, pricePkr: 4600, comparePkr: null, stock: 15, weight: 850 },
-        ],
-      },
-      {
-        slug: "matte-stoneware-pour-over-set",
-        title: "Matte Stoneware Pour-Over Set",
-        subtitle: "Wheel-thrown ceramic dripper & 500ml server carafe",
-        description:
-          "Minimalist stoneware coffee brewing set finished in a satin matte mineral glaze. Retains heat evenly for clean, balanced extraction.",
-        categorySlug: "home-living",
-        isFeatured: false,
-        isBestseller: false,
-        isNewArrival: true,
-        tags: ["ceramics", "coffee", "kitchen"],
-        specifications: {
-          Material: "High-Fired Stoneware",
-          Capacity: "500 ml Carafe + V60-02 Dripper",
-          Care: "Dishwasher safe",
-        },
-        options: [{ name: "Glaze", values: ["Chalk White", "Basalt"] }],
-        variants: [
-          { sku: "HOM-CRF-CHK", title: "Chalk White", optionValues: { Glaze: "Chalk White" }, pricePkr: 5400, comparePkr: 6200, stock: 16, weight: 950 },
-          { sku: "HOM-CRF-BSL", title: "Basalt Black", optionValues: { Glaze: "Basalt" }, pricePkr: 5400, comparePkr: 6200, stock: 8, weight: 950 },
-        ],
-      },
-      {
-        slug: "minimalist-leather-court-sneaker",
-        title: "Minimalist Leather Court Sneaker",
-        subtitle: "Calfskin upper with stitched Margom-style cupsole",
-        description:
-          "Clean low-profile sneaker constructed with supple full-grain leather, breathable leather lining, and a cushioned anatomical footbed.",
-        categorySlug: "footwear",
-        isFeatured: true,
-        isBestseller: true,
-        isNewArrival: true,
-        tags: ["sneaker", "leather", "footwear"],
-        specifications: {
-          Upper: "Full-Grain Calfskin Leather",
-          Outsole: "Side-Stitched Natural Rubber Cupsole",
-          Lining: "Full Leather Interior",
-        },
-        options: [{ name: "EU Size", values: ["41", "42", "43", "44"] }],
-        variants: [
-          { sku: "FTW-SNK-WHT-41", title: "EU 41 / Chalk", optionValues: { "EU Size": "41" }, pricePkr: 9800, comparePkr: 11500, stock: 10, weight: 900 },
-          { sku: "FTW-SNK-WHT-42", title: "EU 42 / Chalk", optionValues: { "EU Size": "42" }, pricePkr: 9800, comparePkr: 11500, stock: 14, weight: 920 },
-          { sku: "FTW-SNK-WHT-43", title: "EU 43 / Chalk", optionValues: { "EU Size": "43" }, pricePkr: 9800, comparePkr: 11500, stock: 7, weight: 950 },
-          { sku: "FTW-SNK-WHT-44", title: "EU 44 / Chalk", optionValues: { "EU Size": "44" }, pricePkr: 9800, comparePkr: 11500, stock: 2, weight: 980 },
-        ],
-      },
-      {
-        slug: "tailored-relaxed-chino-trouser",
-        title: "Tailored Relaxed Chino Trouser",
-        subtitle: "Midweight stretch-cotton twill with clean tapered leg",
-        description:
-          "Versatile everyday trouser tailored from crisp Pakistani cotton-elastane twill. Designed to transition effortlessly between office and weekend wear.",
-        categorySlug: "apparel",
-        isFeatured: false,
-        isBestseller: false,
-        isNewArrival: true,
-        tags: ["trousers", "chinos", "tailored"],
-        specifications: {
-          Fabric: "98% Cotton, 2% Elastane (275 GSM)",
-          Cut: "Relaxed Thigh, Clean Taper",
-          Hardware: "YKK Metal Zip Fly",
-        },
-        options: [{ name: "Waist", values: ["30", "32", "34", "36"] }],
-        variants: [
-          { sku: "APP-CHN-SND-30", title: "30 / Sand", optionValues: { Waist: "30" }, pricePkr: 4950, comparePkr: null, stock: 15, weight: 460 },
-          { sku: "APP-CHN-SND-32", title: "32 / Sand", optionValues: { Waist: "32" }, pricePkr: 4950, comparePkr: null, stock: 21, weight: 480 },
-          { sku: "APP-CHN-SND-34", title: "34 / Sand", optionValues: { Waist: "34" }, pricePkr: 4950, comparePkr: null, stock: 12, weight: 500 },
-        ],
-      },
-    ];
-
-    for (const spec of catalogSpecs) {
-      const existingProd = await db
-        .select({ id: products.id })
-        .from(products)
-        .where(eq(products.slug, spec.slug))
-        .limit(1);
-      if (existingProd.length > 0) continue;
-
-      const minPrice = Math.min(...spec.variants.map((v) => v.pricePkr));
-      const firstCompare = spec.variants.find((v) => v.comparePkr)?.comparePkr;
-
-      const [createdProd] = await db
-        .insert(products)
-        .values({
-          publicId: ulid(),
-          slug: spec.slug,
-          title: spec.title,
-          subtitle: spec.subtitle,
-          description: spec.description,
-          specifications: Object.fromEntries(
-            Object.entries(spec.specifications).filter(
-              (entry): entry is [string, string] => typeof entry[1] === "string"
-            )
-          ),
-          status: "active",
-          basePricePaisas: pkrToPaisas(minPrice),
-          compareAtPricePaisas: firstCompare ? pkrToPaisas(firstCompare) : null,
-          isFeatured: spec.isFeatured,
-          isBestseller: spec.isBestseller,
-          isNewArrival: spec.isNewArrival,
-          tags: spec.tags,
-          seoTitle: `${spec.title} | Buy Online in Pakistan`,
-          seoDescription: spec.subtitle,
-        })
-        .returning({ id: products.id });
-
-      const catId = catMap.get(spec.categorySlug);
-      if (catId) {
-        await db.insert(productCategories).values({
-          productId: createdProd.id,
-          categoryId: catId,
-        });
-      }
-
-      // Neutral local studio placeholder visual (SVG generated via API route or static asset)
-      await db.insert(productImages).values({
-        productId: createdProd.id,
-        url: `/api/placeholder/${encodeURIComponent(spec.slug)}?label=${encodeURIComponent(spec.title)}&category=${encodeURIComponent(spec.categorySlug)}`,
-        altText: spec.title,
-        sortOrder: 0,
-        isPrimary: true,
-      });
-
-      for (let i = 0; i < spec.options.length; i++) {
-        await db.insert(productOptions).values({
-          productId: createdProd.id,
-          name: spec.options[i].name,
-          values: spec.options[i].values,
-          sortOrder: i,
-        });
-      }
-
-      for (const v of spec.variants) {
-        const [createdVar] = await db
-          .insert(productVariants)
-          .values({
-            productId: createdProd.id,
-            sku: v.sku,
-            title: v.title,
-            optionValues: v.optionValues,
-            pricePaisas: pkrToPaisas(v.pricePkr),
-            compareAtPricePaisas: v.comparePkr ? pkrToPaisas(v.comparePkr) : null,
-            weightGrams: v.weight,
-            stockQuantity: v.stock,
-            lowStockThreshold: 5,
-            isActive: true,
-          })
-          .returning({ id: productVariants.id });
-
-        await db.insert(inventoryMovements).values({
-          variantId: createdVar.id,
-          actorUserId: adminId,
-          changeQuantity: v.stock,
-          balanceAfter: v.stock,
-          reason: "initial_stock",
-          note: "Initial catalog seed stock",
-        });
-      }
-    }
+    await seedMehrayaCatalogItems(adminId);
   }
 }
 
@@ -560,7 +754,7 @@ if (isDirectRun) {
   runSeed()
     .then(async () => {
       const { driver, pglite, sqlClient } = getDbSingleton();
-      console.log(`Seed complete (driver: ${driver}).`);
+      console.log(`Mehraya seed complete (driver: ${driver}).`);
       console.log("  Admin Login:    admin@storefront.example.pk / Admin@123456");
       console.log("  Customer Login: customer@storefront.example.pk / Customer@123456");
       if (pglite) await pglite.close();

@@ -32,14 +32,14 @@ export function parsePKRInput(input: string | number): number {
 
 export interface FormatPKROptions {
   showDecimals?: boolean;
-  prefix?: "Rs." | "PKR";
+  prefix?: "PKR" | "Rs.";
 }
 
 export function formatPKR(
   paisas: number | bigint | null | undefined,
   options: FormatPKROptions = {}
 ): string {
-  const { showDecimals = false, prefix = "Rs." } = options;
+  const { showDecimals = false, prefix = "PKR" } = options;
   const numeric = typeof paisas === "bigint" ? Number(paisas) : (paisas ?? 0);
   const amount = numeric / PAISAS_PER_PKR;
   const hasFraction = numeric % PAISAS_PER_PKR !== 0;

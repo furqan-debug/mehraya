@@ -18,7 +18,7 @@ export default async function AdminBankVerificationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           Bank Transfer / Raast Verification Queue
         </h1>
         <p className="text-xs text-muted-foreground">
@@ -28,7 +28,7 @@ export default async function AdminBankVerificationsPage() {
       </div>
 
       {proofs.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-background py-16 text-center text-xs text-muted-foreground">
+        <div className="rounded-[2px] border border-dashed border-border bg-card py-16 text-center text-xs text-muted-foreground">
           No bank transfer proofs submitted yet.
         </div>
       ) : (
@@ -36,7 +36,7 @@ export default async function AdminBankVerificationsPage() {
           {proofs.map((p) => (
             <div
               key={p.proofId}
-              className="rounded-xl border border-border bg-background p-5 text-xs space-y-4"
+              className="rounded-[2px] border border-border bg-card p-5 text-xs space-y-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1">

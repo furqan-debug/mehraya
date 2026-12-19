@@ -13,20 +13,21 @@ export default async function AccountLayout({
   const navItems = [
     { href: "/account", label: "Overview", icon: User },
     { href: "/account/orders", label: "Orders", icon: Package },
-    { href: "/account/addresses", label: "Addresses", icon: MapPin },
+    { href: "/account/addresses", label: "Address Book", icon: MapPin },
     { href: "/account/wishlist", label: "Wishlist", icon: Heart },
     { href: "/account/notifications", label: "Notifications", icon: Bell },
     { href: "/account/profile", label: "Profile & Security", icon: User },
   ];
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
+    <div className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6 lg:px-10">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#c5bcb0] pb-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <p className="luxury-eyebrow text-[#6c6052]">Private Client Portal</p>
+          <h1 className="mt-1 font-serif text-3xl text-[#13100c]">
             {user.fullName}
           </h1>
-          <p className="text-xs text-muted-foreground">{user.email}</p>
+          <p className="text-xs text-[#6c6052]">{user.email}</p>
         </div>
         <form
           action={async () => {
@@ -36,7 +37,7 @@ export default async function AccountLayout({
         >
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-[#aba093] bg-[#f2efe9] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#3e3327] transition-colors hover:border-[#13100c] hover:bg-[#13100c] hover:text-[#e7e2db] cursor-pointer"
           >
             <LogOut className="h-3.5 w-3.5" /> Sign Out
           </button>
@@ -49,9 +50,9 @@ export default async function AccountLayout({
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="flex items-center gap-2.5 border border-transparent px-3.5 py-2.5 text-xs uppercase tracking-[0.12em] text-[#3e3327] transition-colors hover:border-[#c5bcb0] hover:bg-[#f2efe9] hover:text-[#13100c]"
             >
-              <item.icon className="h-4 w-4" />
+              <item.icon className="h-4 w-4 stroke-[1.5]" />
               {item.label}
             </Link>
           ))}

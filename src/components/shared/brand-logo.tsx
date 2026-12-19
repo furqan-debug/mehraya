@@ -1,35 +1,51 @@
 import Link from "next/link";
 import type { BrandConfig } from "@/config/brand.config";
+import { MehrayaMonogram, MehrayaWordmark } from "./mehraya-logo";
+import { cn } from "@/lib/utils";
 
 export function BrandLogo({
   brand,
   href = "/",
   compact = false,
+  showDescriptor = false,
+  className,
+  wordmarkClassName,
 }: {
-  brand: Pick<BrandConfig, "name" | "logoUrl" | "logoMarkText">;
+  brand: Pick<BrandConfig, "name" | "logoUrl" | "logoMarkText"> & {
+    descriptor?: string;
+  };
   href?: string;
   compact?: boolean;
+  showDescriptor?: boolean;
+  className?: string;
+  wordmarkClassName?: string;
 }) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
+      aria-label={brand.name}
+      className={cn(
+        "inline-flex flex-col items-center justify-center text-current transition-opacity hover:opacity-80",
+        className
+      )}
     >
       {brand.logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={brand.logoUrl}
           alt={brand.name}
-          className="h-7 w-auto object-contain"
+          className="h-8 w-auto object-contain"
         />
+      ) : compact ? (
+        <MehrayaMonogram className={cn("h-7 w-auto", wordmarkClassName)} />
       ) : (
         <>
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-[11px] font-semibold tracking-wider text-primary-foreground">
-            {brand.logoMarkText}
-          </span>
-          {!compact && (
-            <span className="text-sm font-semibold tracking-[0.14em] uppercase">
-              {brand.name}
+          <MehrayaWordmark
+            className={cn("h-7 sm:h-8 w-auto", wordmarkClassName)}
+          />
+          {showDescriptor && (
+            <span className="mt-1 text-[9px] font-normal uppercase tracking-[0.34em] opacity-75">
+              {brand.descriptor || "LUXURY HOME DÉCOR"}
             </span>
           )}
         </>

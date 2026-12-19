@@ -29,7 +29,7 @@ export default async function AdminInventoryPage({
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="font-serif text-3xl font-normal text-[#13100c]">
             Inventory & Stock Ledger
           </h1>
           <p className="text-xs text-muted-foreground">
@@ -38,7 +38,7 @@ export default async function AdminInventoryPage({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-background">
+      <div className="overflow-hidden rounded-[2px] border border-border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
@@ -107,7 +107,7 @@ export default async function AdminInventoryPage({
         </div>
       </div>
 
-      <div className="rounded-xl border border-border bg-background p-5 space-y-4">
+      <div className="rounded-[2px] border border-border bg-card p-5 space-y-4">
         <h2 className="text-sm font-semibold">Recent Stock Movements</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">

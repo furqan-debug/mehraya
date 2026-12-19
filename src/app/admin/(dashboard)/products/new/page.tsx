@@ -12,7 +12,7 @@ export default async function NewProductPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">New Product</h1>
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">New Product</h1>
         <Link
           href="/admin/products"
           className="text-xs text-muted-foreground hover:underline"

@@ -31,13 +31,13 @@ export default async function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Customers</h1>
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">Customers</h1>
         <p className="text-xs text-muted-foreground">
           {rows.length} registered customer accounts
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-background">
+      <div className="overflow-hidden rounded-[2px] border border-border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>

@@ -69,7 +69,7 @@ export default async function AdminOrderDetailPage({
         {/* Left Main */}
         <div className="lg:col-span-8 space-y-6">
           {/* Items */}
-          <div className="rounded-xl border border-border bg-background p-5 space-y-4">
+          <div className="rounded-[2px] border border-border bg-card p-5 space-y-4">
             <h2 className="text-sm font-semibold">Order Items</h2>
             <div className="divide-y divide-border text-xs">
               {items.map((item) => (
@@ -131,7 +131,7 @@ export default async function AdminOrderDetailPage({
 
           {/* Bank Transfer Proofs */}
           {paymentProofs.length > 0 && (
-            <div className="rounded-xl border border-border bg-background p-5 space-y-4">
+            <div className="rounded-[2px] border border-border bg-card p-5 space-y-4">
               <h2 className="text-sm font-semibold">
                 Bank Transfer / Raast Proofs
               </h2>
@@ -212,7 +212,7 @@ export default async function AdminOrderDetailPage({
           )}
 
           {/* Fulfillment & Courier Dispatch */}
-          <div className="rounded-xl border border-border bg-background p-5 space-y-4">
+          <div className="rounded-[2px] border border-border bg-card p-5 space-y-4">
             <h2 className="text-sm font-semibold">Fulfillment & Courier</h2>
             {shipments.length > 0 && (
               <div className="space-y-2">
@@ -315,7 +315,7 @@ export default async function AdminOrderDetailPage({
                     String(fd.get("reason") || "Cancelled by admin")
                   );
                 }}
-                className="rounded-xl border border-border bg-background p-5 space-y-3"
+                className="rounded-[2px] border border-border bg-card p-5 space-y-3"
               >
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-destructive">
                   Cancel Order (Restores Stock)
@@ -344,7 +344,7 @@ export default async function AdminOrderDetailPage({
                     reference: String(fd.get("reference") || ""),
                   });
                 }}
-                className="rounded-xl border border-border bg-background p-5 space-y-3"
+                className="rounded-[2px] border border-border bg-card p-5 space-y-3"
               >
                 <h3 className="text-xs font-semibold uppercase tracking-wider">
                   Record Refund (Max {formatPKR(remainingRefundable)})
@@ -391,7 +391,7 @@ export default async function AdminOrderDetailPage({
                 note: String(fd.get("note") || ""),
               });
             }}
-            className="rounded-xl border border-border bg-background p-5 space-y-3"
+            className="rounded-[2px] border border-border bg-card p-5 space-y-3"
           >
             <h2 className="text-sm font-semibold">Update Order Status</h2>
             <Select
@@ -417,7 +417,7 @@ export default async function AdminOrderDetailPage({
           </form>
 
           {/* Customer & Shipping */}
-          <div className="rounded-xl border border-border bg-background p-5 text-xs space-y-2">
+          <div className="rounded-[2px] border border-border bg-card p-5 text-xs space-y-2">
             <h2 className="text-sm font-semibold">Customer & Address</h2>
             <p className="font-medium">{order.customerName}</p>
             <p className="text-muted-foreground">{order.customerEmail}</p>
@@ -444,7 +444,7 @@ export default async function AdminOrderDetailPage({
           </div>
 
           {/* Timeline */}
-          <div className="rounded-xl border border-border bg-background p-5 space-y-3">
+          <div className="rounded-[2px] border border-border bg-card p-5 space-y-3">
             <h2 className="text-sm font-semibold">Timeline</h2>
             <ol className="space-y-3 text-xs">
               {history.map((h) => (

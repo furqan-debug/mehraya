@@ -25,16 +25,17 @@ export default async function TrackOrderPage({
       : null;
 
   return (
-    <div className="mx-auto max-w-[760px] px-4 py-12 sm:px-6">
-      <div className="text-center space-y-2">
-        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-muted">
-          <PackageSearch className="h-5 w-5" />
+    <div className="mx-auto max-w-[780px] px-4 py-14 sm:px-6">
+      <div className="text-center space-y-2.5">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[#aba093] bg-[#f2efe9]">
+          <PackageSearch className="h-5 w-5 stroke-[1.5] text-[#3e3327]" />
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <p className="luxury-eyebrow text-[#6c6052]">Client Concierge</p>
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           Track Your Order
         </h1>
-        <p className="text-xs text-muted-foreground">
-          Enter your Order Number and the Pakistani mobile number used at
+        <p className="text-xs text-[#6c6052]">
+          Enter your Order Number and the Pakistani mobile number provided at
           checkout.
         </p>
       </div>
@@ -42,7 +43,7 @@ export default async function TrackOrderPage({
       <form
         method="GET"
         action="/track"
-        className="mt-8 grid grid-cols-1 gap-4 rounded-xl border border-border bg-surface-subtle p-6 sm:grid-cols-12"
+        className="mt-9 grid grid-cols-1 gap-4 border border-[#c5bcb0] bg-[#f2efe9] p-6 sm:grid-cols-12"
       >
         <div className="space-y-1.5 sm:col-span-5">
           <Label htmlFor="order">Order Number</Label>
@@ -51,8 +52,8 @@ export default async function TrackOrderPage({
             name="order"
             required
             defaultValue={orderNumber}
-            placeholder="ORD-20261218-1234"
-            className="bg-background font-mono uppercase"
+            placeholder="ORD-20261219-1234"
+            className="font-mono uppercase"
           />
         </div>
         <div className="space-y-1.5 sm:col-span-5">
@@ -63,31 +64,30 @@ export default async function TrackOrderPage({
             required
             defaultValue={phone}
             placeholder="0300-1234567"
-            className="bg-background"
           />
         </div>
         <div className="flex items-end sm:col-span-2">
           <Button type="submit" className="w-full">
-            Track
+            Locate
           </Button>
         </div>
       </form>
 
       {orderNumber && phone && !result && (
-        <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-center text-xs text-amber-800">
+        <div className="mt-6 border border-[#8a5a19]/30 bg-[#f2eadc] p-4 text-center text-xs text-[#6e4611]">
           No matching order found. Please verify your Order Number and mobile
           number.
         </div>
       )}
 
       {result && (
-        <div className="mt-8 space-y-6 rounded-xl border border-border p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="mt-8 space-y-6 border border-[#c5bcb0] bg-[#f2efe9] p-6 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#c5bcb0] pb-4">
             <div>
-              <p className="font-mono text-xs text-muted-foreground">
+              <p className="font-mono text-xs text-[#6c6052]">
                 {result.order.orderNumber}
               </p>
-              <p className="text-sm font-semibold tabular-nums">
+              <p className="mt-0.5 text-sm font-semibold tabular-nums">
                 Total: {formatPKR(result.order.totalPaisas)}
               </p>
             </div>
@@ -99,17 +99,17 @@ export default async function TrackOrderPage({
 
           {result.shipments.length > 0 && (
             <div className="space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider">
+              <h2 className="luxury-eyebrow text-[#6c6052]">
                 Courier Tracking
               </h2>
               {result.shipments.map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-center justify-between rounded-md bg-surface-subtle p-3 text-xs"
+                  className="flex items-center justify-between border border-[#c5bcb0] bg-[#e7e2db] p-3.5 text-xs"
                 >
                   <div>
                     <p className="font-medium">{s.courierName}</p>
-                    <p className="font-mono text-muted-foreground">
+                    <p className="font-mono text-[#6c6052]">
                       CN#: {s.trackingNumber}
                     </p>
                   </div>
@@ -129,17 +129,15 @@ export default async function TrackOrderPage({
           )}
 
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider">
-              Status History
-            </h2>
+            <h2 className="luxury-eyebrow text-[#6c6052]">Status Timeline</h2>
             <ol className="space-y-3 text-xs">
               {result.history.map((h) => (
-                <li key={h.id} className="border-l-2 border-border pl-3">
+                <li key={h.id} className="border-l border-[#aba093] pl-3">
                   <p className="font-medium capitalize">
                     {h.toStatus.replaceAll("_", " ")}
                   </p>
-                  {h.note && <p className="text-muted-foreground">{h.note}</p>}
-                  <p className="text-[11px] text-muted-foreground">
+                  {h.note && <p className="text-[#6c6052]">{h.note}</p>}
+                  <p className="text-[11px] text-[#6c6052]">
                     {formatDateTime(h.createdAt)}
                   </p>
                 </li>

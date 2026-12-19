@@ -8,6 +8,7 @@ import {
   Landmark,
   LayoutDashboard,
   LogOut,
+  Menu,
   Package,
   Settings,
   ShoppingCart,
@@ -51,7 +52,7 @@ export default async function AdminDashboardLayout({
       ],
     },
     {
-      label: "Catalog",
+      label: "Catalogue",
       items: [
         {
           href: "/admin/products",
@@ -61,30 +62,30 @@ export default async function AdminDashboardLayout({
         },
         {
           href: "/admin/categories",
-          label: "Categories",
+          label: "Collections",
           icon: FolderTree,
           show: hasPermission(user.role, "categories:manage"),
         },
         {
           href: "/admin/inventory",
-          label: "Inventory",
+          label: "Inventory Ledger",
           icon: Boxes,
           show: hasPermission(user.role, "inventory:manage"),
         },
         {
           href: "/admin/discounts",
-          label: "Discounts",
+          label: "Privileges & Coupons",
           icon: Tag,
           show: hasPermission(user.role, "discounts:manage"),
         },
       ],
     },
     {
-      label: "Customers & Config",
+      label: "Clients & Maison Config",
       items: [
         {
           href: "/admin/customers",
-          label: "Customers",
+          label: "Clients",
           icon: Users,
           show: hasPermission(user.role, "customers:view"),
         },
@@ -108,7 +109,7 @@ export default async function AdminDashboardLayout({
         },
         {
           href: "/admin/settings",
-          label: "Store & Roles",
+          label: "Maison & Roles",
           icon: Settings,
           show: hasPermission(user.role, "settings:manage"),
         },
@@ -116,31 +117,43 @@ export default async function AdminDashboardLayout({
     },
   ];
 
+  const allVisibleLinks = navGroups.flatMap((g) =>
+    g.items.filter((i) => i.show)
+  );
+
   return (
-    <div className="flex min-h-screen bg-surface-subtle">
-      {/* Sidebar */}
-      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-border bg-background lg:flex">
-        <div className="flex h-16 items-center justify-between border-b border-border px-5">
-          <BrandLogo brand={brand} href="/admin" />
+    <div className="flex min-h-screen bg-admin-canvas text-[#13100c]">
+      {/* Deep Espresso (#13100c) Executive Sidebar */}
+      <aside className="hidden w-[256px] shrink-0 flex-col border-r border-[#3e3327] bg-[#13100c] text-[#e7e2db] lg:flex">
+        <div className="flex h-[74px] flex-col items-start justify-center border-b border-[#3e3327] px-6">
+          <BrandLogo
+            brand={brand}
+            href="/admin"
+            className="items-start text-[#e7e2db]"
+            wordmarkClassName="h-6"
+          />
+          <span className="mt-1 text-[9px] uppercase tracking-[0.28em] text-[#aba093]">
+            Admin Console
+          </span>
         </div>
 
-        <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+        <nav className="flex-1 space-y-6 overflow-y-auto px-3.5 py-6">
           {navGroups.map((group) => {
             const visible = group.items.filter((i) => i.show);
             if (visible.length === 0) return null;
             return (
               <div key={group.label}>
-                <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#aba093]">
                   {group.label}
                 </p>
-                <div className="mt-1.5 space-y-0.5">
+                <div className="mt-2 space-y-0.5">
                   {visible.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      className="flex items-center gap-2.5 rounded-[2px] px-3 py-2 text-xs text-[#e7e2db]/80 transition-colors hover:bg-[#3e3327] hover:text-[#e7e2db]"
                     >
-                      <item.icon className="h-4 w-4 shrink-0" />
+                      <item.icon className="h-4 w-4 shrink-0 stroke-[1.5] text-[#aba093]" />
                       {item.label}
                     </Link>
                   ))}
@@ -150,15 +163,15 @@ export default async function AdminDashboardLayout({
           })}
         </nav>
 
-        <div className="border-t border-border p-4 text-xs">
-          <p className="font-medium text-foreground truncate">{user.fullName}</p>
-          <p className="text-[11px] text-muted-foreground">
+        <div className="border-t border-[#3e3327] p-5 text-xs">
+          <p className="font-medium text-[#e7e2db] truncate">{user.fullName}</p>
+          <p className="text-[10px] uppercase tracking-[0.14em] text-[#aba093]">
             {ROLE_LABELS[user.role]}
           </p>
-          <div className="mt-3 flex items-center justify-between">
+          <div className="mt-4 flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
+              className="inline-flex items-center gap-1 text-[11px] text-[#aba093] hover:text-[#e7e2db]"
             >
               Storefront <ExternalLink className="h-3 w-3" />
             </Link>
@@ -170,7 +183,7 @@ export default async function AdminDashboardLayout({
             >
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-destructive cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] text-[#aba093] hover:text-[#e7e2db] cursor-pointer"
               >
                 <LogOut className="h-3 w-3" /> Sign out
               </button>
@@ -181,21 +194,44 @@ export default async function AdminDashboardLayout({
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="flex h-14 items-center justify-between border-b border-border bg-background px-6 lg:hidden">
-          <BrandLogo brand={brand} href="/admin" />
-          <div className="flex items-center gap-3 text-xs">
-            <Link href="/admin/orders" className="hover:underline">
-              Orders
-            </Link>
-            <Link href="/admin/products" className="hover:underline">
-              Products
-            </Link>
-            <Link href="/" className="text-muted-foreground hover:underline">
-              Store
-            </Link>
+        {/* Responsive Mobile Admin Topbar & Full Menu Disclosure */}
+        <header className="border-b border-[#3e3327] bg-[#13100c] text-[#e7e2db] lg:hidden">
+          <div className="flex h-14 items-center justify-between px-5">
+            <BrandLogo
+              brand={brand}
+              href="/admin"
+              className="text-[#e7e2db]"
+              wordmarkClassName="h-5"
+            />
+            <div className="flex items-center gap-4 text-xs">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-[#aba093]"
+              >
+                Store <ExternalLink className="h-3 w-3" />
+              </Link>
+              <details className="relative">
+                <summary className="list-none cursor-pointer p-1">
+                  <Menu className="h-5 w-5" />
+                </summary>
+                <div className="absolute right-0 top-10 z-50 w-60 border border-[#3e3327] bg-[#13100c] p-3 shadow-2xl space-y-1">
+                  {allVisibleLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex items-center gap-2.5 px-3 py-2 text-xs text-[#e7e2db]/85 hover:bg-[#3e3327]"
+                    >
+                      <item.icon className="h-3.5 w-3.5 text-[#aba093]" />
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            </div>
           </div>
         </header>
-        <main className="flex-1 p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+
+        <main className="flex-1 p-6 lg:p-9 max-w-[1400px] w-full mx-auto">
           {children}
         </main>
       </div>

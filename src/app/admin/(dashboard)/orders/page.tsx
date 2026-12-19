@@ -27,7 +27,7 @@ export default async function AdminOrdersPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Orders</h1>
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">Orders</h1>
         <p className="text-xs text-muted-foreground">
           Process COD confirmations, verify bank transfers, dispatch couriers,
           and manage refunds.
@@ -75,7 +75,7 @@ export default async function AdminOrdersPage({
         </Button>
       </form>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-background">
+      <div className="overflow-hidden rounded-[2px] border border-border bg-card">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>

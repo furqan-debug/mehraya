@@ -27,11 +27,11 @@ export default async function AccountAddressesPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight">
-          Saved Addresses (Pakistan)
+        <h2 className="font-serif text-2xl text-[#13100c]">
+          Address Book (Pakistan)
         </h2>
-        <p className="text-xs text-muted-foreground">
-          Pre-fill delivery details at checkout with one click.
+        <p className="mt-1 text-xs text-[#6c6052]">
+          Pre-fill delivery destinations at checkout with one click.
         </p>
       </div>
 
@@ -40,28 +40,26 @@ export default async function AccountAddressesPage() {
           {addresses.map((addr) => (
             <div
               key={addr.id}
-              className="flex flex-col justify-between rounded-xl border border-border p-4 text-xs"
+              className="flex flex-col justify-between border border-[#c5bcb0] bg-[#f2efe9] p-5 text-xs"
             >
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-foreground">
+                  <span className="font-semibold uppercase tracking-[0.12em] text-[#13100c]">
                     {addr.label}
                   </span>
                   {addr.isDefault && <Badge variant="secondary">Default</Badge>}
                 </div>
-                <p className="font-medium">{addr.recipientName}</p>
-                <p className="text-muted-foreground">
+                <p className="font-medium pt-1">{addr.recipientName}</p>
+                <p className="text-[#6c6052]">
                   {addr.streetAddress}, {addr.area}
                 </p>
-                <p className="text-muted-foreground">
+                <p className="text-[#6c6052]">
                   {addr.city}, {addr.province}
                 </p>
                 {addr.landmark && (
-                  <p className="text-muted-foreground">
-                    Landmark: {addr.landmark}
-                  </p>
+                  <p className="text-[#6c6052]">Landmark: {addr.landmark}</p>
                 )}
-                <p className="pt-1 text-muted-foreground">
+                <p className="pt-1 text-[#6c6052]">
                   {formatPakistaniPhone(addr.phoneE164)}
                 </p>
               </div>
@@ -70,11 +68,11 @@ export default async function AccountAddressesPage() {
                   "use server";
                   await deleteAddressAction(addr.id);
                 }}
-                className="mt-4 border-t border-border pt-3"
+                className="mt-4 border-t border-[#c5bcb0] pt-3"
               >
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] uppercase tracking-[0.12em] text-[#6c6052] hover:text-destructive cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Remove
                 </button>
@@ -89,18 +87,15 @@ export default async function AccountAddressesPage() {
           "use server";
           await saveAddressAction(fd);
         }}
-        className="space-y-4 rounded-xl border border-border bg-surface-subtle p-6"
+        className="space-y-4 border border-[#c5bcb0] bg-[#f2efe9] p-6"
       >
-        <h3 className="text-sm font-semibold">Add New Address</h3>
+        <h3 className="font-serif text-lg text-[#13100c]">
+          Add Delivery Destination
+        </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="label">Label</Label>
-            <Input
-              id="label"
-              name="label"
-              defaultValue="Home"
-              className="bg-background"
-            />
+            <Input id="label" name="label" defaultValue="Residence" />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="recipientName">Recipient Name *</Label>
@@ -109,7 +104,6 @@ export default async function AccountAddressesPage() {
               name="recipientName"
               required
               defaultValue={user.fullName}
-              className="bg-background"
             />
           </div>
           <div className="space-y-1.5">
@@ -120,12 +114,11 @@ export default async function AccountAddressesPage() {
               required
               defaultValue={user.phoneE164 ?? ""}
               placeholder="0300-1234567"
-              className="bg-background"
             />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="province">Province *</Label>
-            <Select id="province" name="province" className="bg-background">
+            <Select id="province" name="province">
               {PAKISTAN_PROVINCES.map((p) => (
                 <option key={p} value={p}>
                   {p}
@@ -140,7 +133,6 @@ export default async function AccountAddressesPage() {
               name="city"
               required
               placeholder="e.g. Lahore / Karachi / Islamabad"
-              className="bg-background"
             />
           </div>
           <div className="space-y-1.5">
@@ -150,32 +142,30 @@ export default async function AccountAddressesPage() {
               name="area"
               required
               placeholder="e.g. Gulberg III / Clifton"
-              className="bg-background"
             />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="streetAddress">House / Street Address *</Label>
-            <Input
-              id="streetAddress"
-              name="streetAddress"
-              required
-              className="bg-background"
-            />
+            <Input id="streetAddress" name="streetAddress" required />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="landmark">Nearest Landmark</Label>
-            <Input id="landmark" name="landmark" className="bg-background" />
+            <Input id="landmark" name="landmark" />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="postalCode">Postal Code</Label>
-            <Input id="postalCode" name="postalCode" className="bg-background" />
+            <Input id="postalCode" name="postalCode" />
           </div>
         </div>
-        <label className="flex items-center gap-2 text-xs cursor-pointer">
-          <input type="checkbox" name="isDefault" className="h-4 w-4" />
-          Set as default shipping address
+        <label className="flex items-center gap-2 text-xs text-[#3e3327] cursor-pointer">
+          <input
+            type="checkbox"
+            name="isDefault"
+            className="h-4 w-4 accent-[#13100c]"
+          />
+          Set as default delivery destination
         </label>
-        <Button type="submit">Save Address</Button>
+        <Button type="submit">Save Destination</Button>
       </form>
     </div>
   );

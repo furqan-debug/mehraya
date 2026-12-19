@@ -40,37 +40,39 @@ export default async function CategoryPage({
   const wishlistSet = new Set(wishlistRows.map((w) => w.productId));
 
   return (
-    <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-8">
-      <div className="border-b border-border pb-6">
-        <p className="text-xs text-muted-foreground">
-          <Link href="/" className="hover:underline">
+    <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6 lg:px-10">
+      <div className="border-b border-[#c5bcb0] pb-8">
+        <p className="text-[11px] uppercase tracking-[0.16em] text-[#6c6052]">
+          <Link href="/" className="hover:text-[#13100c]">
             Home
           </Link>{" "}
           /{" "}
-          <Link href="/products" className="hover:underline">
-            Products
+          <Link href="/products" className="hover:text-[#13100c]">
+            Collections
           </Link>{" "}
-          / <span className="text-foreground">{category.name}</span>
+          / <span className="text-[#13100c]">{category.name}</span>
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+        <h1 className="mt-4 font-serif text-3xl font-normal text-[#13100c] sm:text-5xl">
           {category.name}
         </h1>
         {category.description && (
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-[#3e3327]">
             {category.description}
           </p>
         )}
       </div>
 
       {result.items.length === 0 ? (
-        <div className="mt-12 rounded-xl border border-dashed border-border py-20 text-center">
-          <p className="text-sm font-medium">No products in this category yet</p>
-          <Button asChild variant="outline" size="sm" className="mt-4">
-            <Link href="/products">Browse All Products</Link>
+        <div className="mt-12 border border-[#c5bcb0] bg-[#f2efe9] py-20 text-center">
+          <p className="font-serif text-xl text-[#13100c]">
+            New pieces arriving shortly in {category.name}
+          </p>
+          <Button asChild variant="outline" size="sm" className="mt-5">
+            <Link href="/products">Explore All Collections</Link>
           </Button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-6">
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
           {result.items.map((product) => (
             <ProductCard
               key={product.id}

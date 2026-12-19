@@ -91,14 +91,15 @@ export function BankProofUploadForm({
   }
 
   return (
-    <div className="space-y-6 rounded-xl border border-border bg-surface-subtle p-6">
+    <div className="space-y-6 border border-[#c5bcb0] bg-[#f2efe9] p-6 sm:p-7">
       <div>
-        <h2 className="text-sm font-semibold">
+        <p className="luxury-eyebrow text-[#6c6052]">Payment Verification</p>
+        <h2 className="mt-1 font-serif text-xl text-[#13100c]">
           Bank Transfer / Raast Instructions
         </h2>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Transfer the exact order total to any account below and submit your
-          Transaction Reference (TID) and receipt screenshot for verification.
+        <p className="mt-1 text-xs text-[#6c6052]">
+          Transfer the exact order total to any Mehraya account below and submit
+          your Transaction Reference (TID) and receipt screenshot.
         </p>
       </div>
 
@@ -106,24 +107,24 @@ export function BankProofUploadForm({
         {bankAccounts.map((acc) => (
           <div
             key={acc.id}
-            className="rounded-lg border border-border bg-background p-4 text-xs space-y-2"
+            className="border border-[#c5bcb0] bg-[#e7e2db] p-4 text-xs space-y-2"
           >
-            <p className="font-semibold text-foreground">{acc.bankName}</p>
-            <p className="text-muted-foreground">
-              Title: <span className="text-foreground">{acc.accountTitle}</span>
+            <p className="font-semibold text-[#13100c]">{acc.bankName}</p>
+            <p className="text-[#6c6052]">
+              Title: <span className="text-[#13100c]">{acc.accountTitle}</span>
             </p>
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-foreground">
+              <span className="font-mono text-[11px] text-[#13100c]">
                 IBAN: {acc.iban}
               </span>
               <button
                 type="button"
                 onClick={() => copyValue(`iban-${acc.id}`, acc.iban)}
-                className="text-muted-foreground hover:text-foreground cursor-pointer"
+                className="text-[#6c6052] hover:text-[#13100c] cursor-pointer"
                 title="Copy IBAN"
               >
                 {copiedId === `iban-${acc.id}` ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  <Check className="h-3.5 w-3.5 text-[#2f523a]" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
                 )}
@@ -131,17 +132,17 @@ export function BankProofUploadForm({
             </div>
             {acc.raastId && (
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] text-foreground">
+                <span className="font-mono text-[11px] text-[#13100c]">
                   Raast ID: {acc.raastId}
                 </span>
                 <button
                   type="button"
                   onClick={() => copyValue(`raast-${acc.id}`, acc.raastId!)}
-                  className="text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="text-[#6c6052] hover:text-[#13100c] cursor-pointer"
                   title="Copy Raast ID"
                 >
                   {copiedId === `raast-${acc.id}` ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <Check className="h-3.5 w-3.5 text-[#2f523a]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -153,17 +154,20 @@ export function BankProofUploadForm({
       </div>
 
       {success ? (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-800">
-          Your transfer receipt has been submitted and is queued for manual
+        <div className="border border-[#2f523a]/30 bg-[#e4ece5] p-4 text-xs text-[#24422e]">
+          Your transfer receipt has been received and queued for concierge
           verification. You will be notified once confirmed.
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 border-t border-border pt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wider">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 border-t border-[#c5bcb0] pt-5"
+        >
+          <h3 className="luxury-eyebrow text-[#3e3327]">
             Submit Payment Proof
           </h3>
           {error && (
-            <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <p className="border border-destructive/30 bg-[#f3e4e2] px-3 py-2 text-xs text-destructive">
               {error}
             </p>
           )}
@@ -205,20 +209,21 @@ export function BankProofUploadForm({
               />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="receipt">Transfer Receipt Screenshot / PDF *</Label>
+              <Label htmlFor="receipt">
+                Transfer Receipt Screenshot / PDF *
+              </Label>
               <div className="flex items-center gap-3">
                 <Input
                   id="receipt"
                   type="file"
                   accept="image/*,application/pdf"
                   onChange={handleFileChange}
-                  className="bg-background"
                 />
                 {uploading && <Loader2 className="h-4 w-4 animate-spin" />}
               </div>
               {receiptUrl && (
-                <p className="text-[11px] text-emerald-700">
-                  Receipt uploaded successfully ({receiptUrl}).
+                <p className="text-[11px] text-[#2f523a]">
+                  Receipt uploaded successfully.
                 </p>
               )}
             </div>

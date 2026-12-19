@@ -35,7 +35,7 @@ export default async function AdminSettingsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="font-serif text-3xl font-normal text-[#13100c]">
           Store Settings & Administrative Roles
         </h1>
         <p className="text-xs text-muted-foreground">
@@ -47,7 +47,7 @@ export default async function AdminSettingsPage() {
       {/* Store Identity / Brand Overrides */}
       <form
         action={adminSaveStoreSettingsAction}
-        className="rounded-xl border border-border bg-background p-6 space-y-5 max-w-3xl"
+        className="rounded-[2px] border border-border bg-card p-6 space-y-5 max-w-3xl"
       >
         <div className="flex items-center justify-between">
           <div>
@@ -148,7 +148,7 @@ export default async function AdminSettingsPage() {
             <h2 className="text-sm font-semibold">
               Administrative Team & Roles (RBAC)
             </h2>
-            <div className="divide-y divide-border rounded-xl border border-border bg-background">
+            <div className="divide-y divide-border rounded-[2px] border border-border bg-card">
               {staffUsers.map((member) => (
                 <div
                   key={member.id}
@@ -187,7 +187,7 @@ export default async function AdminSettingsPage() {
               "use server";
               await adminCreateStaffAction(fd);
             }}
-            className="lg:col-span-5 space-y-4 rounded-xl border border-border bg-background p-6 h-fit"
+            className="lg:col-span-5 space-y-4 rounded-[2px] border border-border bg-card p-6 h-fit"
           >
             <h2 className="text-sm font-semibold">Add Staff Member</h2>
             <div className="space-y-1.5">

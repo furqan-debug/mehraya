@@ -36,7 +36,7 @@ import {
 import { initiateOnlinePaymentSession } from "@/server/integrations/payments";
 import { ulid } from "ulid";
 
-describe("Pakistan Commerce Domain & Transactional Engine", () => {
+describe("Mehraya Luxury Home Décor — Pakistan Commerce Engine", () => {
   beforeAll(async () => {
     process.env.DATABASE_URL = "";
     process.env.PGLITE_DATA_DIR = "memory://";
@@ -60,24 +60,25 @@ describe("Pakistan Commerce Domain & Transactional Engine", () => {
 
   it("formats PKR amounts deterministically from integer paisas", () => {
     expect(pkrToPaisas(4500)).toBe(450000);
-    expect(formatPKR(450000)).toBe("Rs. 4,500");
-    expect(formatPKR(450050)).toBe("Rs. 4,500.50");
+    expect(formatPKR(450000)).toBe("PKR 4,500");
+    expect(formatPKR(450050)).toBe("PKR 4,500.50");
+    expect(formatPKR(450000, { prefix: "Rs." })).toBe("Rs. 4,500");
   });
 
-  it("calculates zone-based Pakistani shipping rates with free-shipping & weight slabs", async () => {
+  it("calculates zone-based Pakistani shipping rates with PKR 7,000 free-shipping & weight slabs", async () => {
     const lahoreUnder = await calculateShippingQuote({
       city: "Lahore",
       province: "Punjab",
-      subtotalPaisas: pkrToPaisas(2000),
-      totalWeightGrams: 500,
+      subtotalPaisas: pkrToPaisas(3000),
+      totalWeightGrams: 900,
     });
-    expect(lahoreUnder.costPaisas).toBe(pkrToPaisas(150));
+    expect(lahoreUnder.costPaisas).toBe(pkrToPaisas(200));
 
     const lahoreFree = await calculateShippingQuote({
       city: "Lahore",
       province: "Punjab",
-      subtotalPaisas: pkrToPaisas(5500),
-      totalWeightGrams: 500,
+      subtotalPaisas: pkrToPaisas(7500),
+      totalWeightGrams: 900,
     });
     expect(lahoreFree.costPaisas).toBe(0);
     expect(lahoreFree.freeShippingApplied).toBe(true);
@@ -85,17 +86,17 @@ describe("Pakistan Commerce Domain & Transactional Engine", () => {
     const gilgitHeavy = await calculateShippingQuote({
       city: "Gilgit",
       province: "Gilgit-Baltistan",
-      subtotalPaisas: pkrToPaisas(2000),
-      totalWeightGrams: 2500, // 1.5kg above 1kg base -> ceil(1.5) = 2 extra kg * Rs.180 = Rs.360
+      subtotalPaisas: pkrToPaisas(3000),
+      totalWeightGrams: 3000, // 1.5kg above 1.5kg base -> ceil(1.5) = 2 extra kg * PKR 180 = PKR 360
     });
-    expect(gilgitHeavy.costPaisas).toBe(pkrToPaisas(400 + 360));
+    expect(gilgitHeavy.costPaisas).toBe(pkrToPaisas(450 + 360));
   });
 
   it("executes transactional COD checkout with coupon, stock deduction, and atomic restoration on cancel", async () => {
     const [variant] = await db
       .select()
       .from(productVariants)
-      .where(eq(productVariants.sku, "APP-OVR-CHR-M"))
+      .where(eq(productVariants.sku, "VAS-TRV-STD"))
       .limit(1);
     expect(variant).toBeDefined();
     const startingStock = variant.stockQuantity;
@@ -128,7 +129,6 @@ describe("Pakistan Commerce Domain & Transactional Engine", () => {
 
     expect(placed.orderNumber).toMatch(/^ORD-/);
 
-    // Stock should have decreased by 2
     const [afterOrderVariant] = await db
       .select()
       .from(productVariants)
@@ -136,7 +136,6 @@ describe("Pakistan Commerce Domain & Transactional Engine", () => {
       .limit(1);
     expect(afterOrderVariant.stockQuantity).toBe(startingStock - 2);
 
-    // Admin cancels order -> stock must be restored atomically
     const [admin] = await db
       .select()
       .from(users)
@@ -161,7 +160,7 @@ describe("Pakistan Commerce Domain & Transactional Engine", () => {
     const [variant] = await db
       .select()
       .from(productVariants)
-      .where(eq(productVariants.sku, "ACC-CRD-OBS"))
+      .where(eq(productVariants.sku, "CND-AMB-280"))
       .limit(1);
 
     const [cart] = await db
